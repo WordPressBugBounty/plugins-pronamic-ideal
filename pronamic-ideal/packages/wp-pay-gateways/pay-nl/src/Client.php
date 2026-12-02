@@ -2,195 +2,332 @@
 
 namespace Pronamic\WordPress\Pay\Gateways\PayNL;
 
-use Pronamic\WordPress\Pay\Gateways\PayNL\Error as PayNL_Error;
-use stdClass;
-
 /**
  * Title: Pay.nl client
  * Description:
  * Copyright: 2005-2026 Pronamic
  * Company: Pronamic
  *
- * @version 2.0.4
+ * @version 3.0.0
  * @since   1.0.0
+ *
+ * @link https://developer.pay.nl/docs/orders-1
  */
 class Client {
 	/**
-	 * API URL
+	 * Connect API URL.
 	 *
 	 * @var string
 	 */
-	const API_URL = 'https://rest-api.pay.nl/%s/%s/%s/%s/';
+	const CONNECT_API_URL = 'https://connect.pay.nl/v1/';
 
 	/**
-	 * Token.
+	 * REST API URL.
+	 *
+	 * @var string
+	 */
+	const REST_API_URL = 'https://rest.pay.nl/v2/';
+
+	/**
+	 * The config for the client
+	 *
+	 * @var Config
+	 */
+	private $config;
+	/**
+	 * Token code.
+	 *
+	 * @var string|null
+	 */
+	private $token_code;
+
+	/**
+	 * API token.
 	 *
 	 * @var string
 	 */
 	private $token;
 
 	/**
-	 * Service id.
+	 * Construct and initialize an Pay.nl client.
 	 *
-	 * @var string
+	 * @param Config $config     the configuration
 	 */
-	private $service_id;
-
-	/**
-	 * Construct and initialize an Pay.nl client
-	 *
-	 * @param string $token      Token.
-	 * @param string $service_id Service ID.
-	 */
-	public function __construct( $token, $service_id ) {
-		$this->token      = $token;
-		$this->service_id = $service_id;
+	public function __construct( $config ) {
+		$this->config     = $config;
+		$this->token_code = $config->token_code;
+		$this->token      = $config->token;
 	}
 
 	/**
-	 * Get Pay.nl API URL.
+	 * Get authorization header value.
 	 *
-	 * @param string $version    Version.
-	 * @param string $namespace  Namespace.
-	 * @param string $method     Method.
-	 * @param string $output     Output.
+	 * Authentication occurs via HTTP Basic authentication using:
+	 *
+	 * - Token code (AT-…) as username and API token as password, or
+	 * - Service ID (SL-…) as username and secret as password.
+	 *
+	 * The token code is optional, configurations created for the previous API only have
+	 * an API token. Pay. also accepts the literal username `token` in combination
+	 * with the API token as password.
 	 *
 	 * @return string
+	 *
+	 * @link https://developer.pay.nl/docs/create-an-order#12-authentication
 	 */
-	private function get_url( $version, $namespace, $method, $output ) {
-		return sprintf(
-			self::API_URL,
-			$version,
-			$namespace,
-			$method,
-			$output
-		);
+	private function get_authorization_header() {
+		$username = ( null === $this->token_code || '' === $this->token_code ) ? 'token' : $this->token_code;
+
+		return 'Basic ' . base64_encode( $username . ':' . $this->token ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
 	}
 
 	/**
-	 * Send request to the specified URL.
+	 * Send request.
 	 *
-	 * @param string $version    Version.
-	 * @param string $namespace  Namespace.
-	 * @param string $method     Method.
-	 * @param string $output     Output.
-	 * @param array  $parameters Parameters.
-	 *
-	 * @return null|array|stdClass Response object or null if request failed.
+	 * @param string                          $method HTTP method.
+	 * @param string                          $url    URL.
+	 * @param object|array<string, mixed>|null $data  Data.
+	 * @return object
+	 * @throws \Exception Throws exception when the request fails.
 	 */
-	private function send_request( $version, $namespace, $method, $output, $parameters = [] ) {
-		$response = \wp_remote_post(
-			$this->get_url( $version, $namespace, $method, $output ),
-			[
-				'body' => $parameters,
-			]
-		);
+	private function send_request( $method, $url, $data = null ) {
+		$args = [
+			'method'  => $method,
+			'headers' => [
+				'Accept'        => 'application/json',
+				'Authorization' => $this->get_authorization_header(),
+				'Content-Type'  => 'application/json',
+			],
+		];
 
-		if ( is_wp_error( $response ) ) {
+		if ( null !== $data && 'GET' !== $method ) {
+			$args['body'] = \wp_json_encode( $data );
+		}
+
+		if ( null !== $data && 'GET' === $method ) {
+			$url = add_query_arg( $data, $url );
+		}
+
+		try {
+			$response = \Pronamic\WordPress\Http\Facades\Http::request( $url, $args );
+		} catch ( \Exception $e ) {
 			throw new \Exception(
 				\sprintf(
 					/* translators: %s: error message */
-					__( 'Unknown response from Pay.nl: "%s".', 'pronamic-ideal' ),
-					$response->get_error_message()
+					__( 'Request to Pay.nl failed: "%s".', 'pronamic-ideal' ),
+					$e->getMessage()
+				),
+				0,
+				$e
+			);
+		}
+
+		$status = (int) $response->status();
+
+		// NULL is returned if the JSON cannot be decoded.
+		$result = \json_decode( $response->body() );
+
+		// Error described by Pay.
+		if ( is_object( $result ) && ( $status >= 400 || isset( $result->title ) || isset( $result->detail ) ) ) {
+			$message = $this->parse_error_message( $result );
+
+			if ( '' !== $message ) {
+				throw new \Exception( $message );
+			}
+		}
+
+		// Error without description, for example due to an empty response body.
+		if ( $status >= 400 ) {
+			throw new \Exception( $this->get_status_error_message( $status ) );
+		}
+
+		if ( ! is_object( $result ) ) {
+			throw new \Exception(
+				\sprintf(
+					/* translators: %s: HTTP status code */
+					__( 'Unknown response from Pay.nl with status code %s.', 'pronamic-ideal' ),
+					$status
 				)
 			);
 		}
 
-		// Body.
-		$body = wp_remote_retrieve_body( $response );
-
-		$result = json_decode( $body );
-
-		// Result is array.
-		if ( is_array( $result ) ) {
-			return $result;
-		}
-
-		// Result is object
-		// NULL is returned if the json cannot be decoded or if the encoded data is deeper than the recursion limit.
-		if ( ! is_object( $result ) ) {
-			throw new \Exception( __( 'Unknown response from Pay.nl error.', 'pronamic-ideal' ) );
-		}
-
-		// Error.
-		if ( isset( $result->request->errorId, $result->request->errorMessage ) && ! empty( $result->request->errorId ) ) {
-			$pay_nl_error = new PayNL_Error( $result->request->errorId, $result->request->errorMessage );
-
-			throw new \Exception( (string) $pay_nl_error );
-		}
-
-		// Check result (v3).
-		if ( isset( $result->status, $result->error ) && ! filter_var( $result->status, FILTER_VALIDATE_BOOLEAN ) && ! empty( $result->error ) ) {
-			throw new \Exception( $result->error );
-		}
-
-		// Check result (v4).
-		if ( isset( $result->request, $result->request->result ) && '1' !== $result->request->result ) {
-			throw new \Exception( __( 'Unknown Pay.nl error.', 'pronamic-ideal' ) );
-		}
-
-		// Return result.
 		return $result;
 	}
 
 	/**
-	 * Transaction start
+	 * Get error message for HTTP status code.
 	 *
-	 * @param int    $amount        Transaction amount.
-	 * @param string $ip_address    IP address.
-	 * @param string $finish_url    Finish URL.
-	 * @param array  $request_param Request parameters.
+	 * Pay. responds to invalid credentials with a `401` or `403` status code and an empty body.
 	 *
-	 * @return null|stdClass
+	 * @link https://github.com/pronamic/wp-pronamic-pay-pay-nl/issues/12
 	 *
-	 * @link https://admin.pay.nl/docpanel/api/Transaction/start/4
+	 * @param int $status HTTP status code.
+	 * @return string
 	 */
-	public function transaction_start( $amount, $ip_address, $finish_url, $request_param = [] ) {
-		$parameters = array_merge(
-			$request_param,
-			[
-				'token'     => $this->token,
-				'serviceId' => $this->service_id,
-				'amount'    => $amount,
-				'ipAddress' => $ip_address,
-				'finishUrl' => $finish_url,
-			]
-		);
-
-		// Request.
-		$result = $this->send_request( 'v13', 'Transaction', 'start', 'json', $parameters );
-
-		if ( is_array( $result ) ) {
-			return null;
+	private function get_status_error_message( int $status ): string {
+		switch ( $status ) {
+			case 401:
+			case 403:
+				/* translators: %s: HTTP status code */
+				$message = __( 'Pay. denied the request (HTTP status code %s). Please check the token code, API token and service ID in the gateway configuration.', 'pronamic-ideal' );
+				break;
+			case 429:
+				/* translators: %s: HTTP status code */
+				$message = __( 'Too many requests to Pay. (HTTP status code %s). Please try again later.', 'pronamic-ideal' );
+				break;
+			default:
+				/* translators: %s: HTTP status code */
+				$message = __( 'Error response from Pay.nl with status code %s.', 'pronamic-ideal' );
 		}
 
-		// Return result.
-		return $result;
+		return \sprintf( $message, $status );
 	}
 
 	/**
-	 * Transaction info.
+	 * Parse error message from result object.
 	 *
-	 * @param string $transaction_id Transaction ID.
+	 * @param object $result Result.
+	 * @return string Error message, empty if the result does not describe an error.
 	 *
-	 * @link https://admin.pay.nl/docpanel/api/Transaction/info/4
-	 *
-	 * @return null|array|stdClass
+	 * @link https://developer.pay.nl/docs/error-codes
 	 */
-	public function transaction_info( $transaction_id ) {
-		// Request.
-		$result = $this->send_request(
-			'v13',
-			'Transaction',
-			'info',
-			'json',
+	private function parse_error_message( $result ): string {
+		$message = '';
+
+		// The detail can be an empty string, in that case use the title.
+		foreach ( [ $result->detail ?? null, $result->title ?? null ] as $text ) {
+			if ( is_string( $text ) && '' !== trim( $text ) ) {
+				$message = trim( $text );
+
+				break;
+			}
+		}
+
+		$codes = [ $result->code ?? null ];
+
+		$violations = $result->violations ?? null;
+
+		foreach ( is_array( $violations ) ? $violations : [] as $violation ) {
+			if ( ! is_object( $violation ) ) {
+				continue;
+			}
+
+			$codes[] = $violation->code ?? null;
+
+			$text = $violation->message ?? null;
+			$path = $violation->propertyPath ?? null;
+
+			if ( ! is_string( $text ) || '' === trim( $text ) ) {
+				continue;
+			}
+
+			$text     = trim( $text );
+			$has_path = is_string( $path ) && '' !== $path;
+
+			// The REST API repeats violations in the detail, as "message" or "path: message".
+			if ( str_contains( $message, $has_path ? $path . ': ' . $text : $text ) ) {
+				continue;
+			}
+
+			$message .= ' ' . $text . ( $has_path ? ' (' . $path . ')' : '' );
+		}
+
+		$message = trim( $message );
+
+		if ( '' === $message ) {
+			return '';
+		}
+
+		$codes = array_unique( array_filter( $codes, fn( $code ) => is_string( $code ) && '' !== $code ) );
+
+		if ( [] !== $codes ) {
+			$message .= ' (' . implode( ', ', $codes ) . ')';
+		}
+
+		return $message;
+	}
+
+	/**
+	 * Create order.
+	 *
+	 * @param array<string, mixed> $order Order.
+	 * @return object
+	 * @throws \Exception Throws exception when the request fails.
+	 *
+	 * @link https://developer.pay.nl/reference/api_create_order-1
+	 */
+	public function create_order( array $order ) {
+		return $this->send_request( 'POST', self::CONNECT_API_URL . 'orders', $order );
+	}
+
+	/**
+	 * Get order status.
+	 *
+	 * @param string $order_id Order ID.
+	 * @return object
+	 * @throws \Exception Throws exception when the request fails.
+	 *
+	 * @link https://developer.pay.nl/reference/api_get_status-1
+	 */
+	public function get_order_status( $order_id ) {
+		return $this->send_request( 'GET', self::CONNECT_API_URL . 'orders/' . rawurlencode( (string) $order_id ) . '/status' );
+	}
+
+	/**
+	 * Create refund.
+	 *
+	 * The transaction ID can be an EX code or a Pay. order ID.
+	 *
+	 * @param string                    $transaction_id Transaction ID.
+	 * @param array<string, mixed>      $refund         Refund.
+	 * @return object
+	 * @throws \Exception Throws exception when the request fails.
+	 *
+	 * @link https://developer.pay.nl/reference/patch_transactions-transactionid-refund
+	 */
+	public function create_refund( $transaction_id, array $refund ) {
+		return $this->send_request( 'PATCH', self::REST_API_URL . 'transactions/' . rawurlencode( (string) $transaction_id ) . '/refund', $refund );
+	}
+
+	/**
+	 * Get the service configuration for this account.
+	 *
+	 * @return object
+	 * @throws \Exception Throws exception when the request fails.
+	 */
+	public function get_service_config() {
+		return $this->send_request(
+			'GET',
+			self::REST_API_URL . 'services/config',
 			[
-				'token'         => $this->token,
-				'transactionId' => $transaction_id,
+				'serviceId' => $this->config->service_id,
 			]
 		);
+	}
 
-		// Return result.
-		return $result;
+	/**
+	 * Get all the payment methods.
+	 *
+	 * @return array<int|string, array<string, mixed>>
+	 * @throws \Exception Throws exception when the request fails.
+	 */
+	public function get_payment_methods(): array {
+		$data            = (array) $this->get_service_config();
+		$payment_methods = [];
+		foreach ( $data['checkoutOptions'] ?? [] as $checkout_option ) {
+			foreach ( $checkout_option->paymentMethods ?? [] as $payment_method ) {
+				$payment_methods[ $payment_method->id ] = [
+					'id'              => $payment_method->id,
+					'name'            => $payment_method->name,
+					'description'     => $payment_method->description ?? null,
+					'image'           => $payment_method->image ?? null,
+					'minAmount'       => $payment_method->minAmount ?? null,
+					'maxAmount'       => $payment_method->maxAmount ?? null,
+					'targetCountries' => $payment_method->targetCountries ?? [],
+				];
+			}
+		}
+
+		return $payment_methods;
 	}
 }

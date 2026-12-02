@@ -73,6 +73,27 @@ class Methods {
 	const CREDITCARD = '706';
 
 	/**
+	 * Constant for Visa
+	 *
+	 * @var string
+	 */
+	const VISA = '3141';
+
+	/**
+	 * Constant for Mastercard
+	 *
+	 * @var string
+	 */
+	const MASTERCARD = '3138';
+
+	/**
+	 * Constant for AmEx
+	 *
+	 * @var string
+	 */
+	const AMEX = '1705';
+
+	/**
 	 * Constant for the Focum method.
 	 *
 	 * @var string
@@ -152,13 +173,16 @@ class Methods {
 	/**
 	 * Payments methods map.
 	 *
-	 * @var array
+	 * @var array<string, string>
 	 */
 	private static $map = [
 		PaymentMethods::AFTERPAY_NL      => self::AFTERPAY,
 		PaymentMethods::BANCONTACT       => self::BANCONTACT,
 		PaymentMethods::BANK_TRANSFER    => self::BANKTRANSFER,
 		PaymentMethods::CREDIT_CARD      => self::CREDITCARD,
+		PaymentMethods::VISA             => self::VISA,
+		PaymentMethods::MASTERCARD       => self::MASTERCARD,
+		PaymentMethods::AMERICAN_EXPRESS => self::AMEX,
 		PaymentMethods::FOCUM            => self::FOCUM,
 		PaymentMethods::GIROPAY          => self::GIROPAY,
 		PaymentMethods::IDEAL            => self::IDEAL,
@@ -180,7 +204,7 @@ class Methods {
 	 * @return null|string
 	 */
 	public static function transform( $payment_method ) {
-		if ( ! is_scalar( $payment_method ) ) {
+		if ( ! is_string( $payment_method ) ) {
 			return null;
 		}
 

@@ -5,7 +5,7 @@ Donate link: https://www.pronamic.eu/donate/?for=wp-plugin-pronamic-pay&source=w
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 11.5.1
+Stable tag: 11.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,26 +79,81 @@ Automatic updates should work like a charm; as always though, ensure you backup 
 
 == Screenshots ==
 
-1. Payment provider configurations
-2. Edit configuration
-3. Built-in payment forms
-4. Edit payment form
-5. Payment form sample
-6. Payments
-7. Subscriptions
-8. Reports
-9. Settings
-10. Gravity Forms - Form editor
-11. Gravity Forms - Feed editor
-12. Gravity Forms - Sample payment form
-13. WooCommerce - Checkout settings
-14. WooCommerce - Checkout form
-15. WooCommerce - Checkout with credit card and valid mandate (mandates work with payment provider Mollie, subscriptions require WooCommerce Subscriptions)
-17. Getting started
+1. Payments overview with status, payment method and customer.
+2. Payment details with customer, lines and gateway data.
+3. Subscriptions overview with recurrence and next payment.
+4. Subscription details with phases and payments.
+5. Payment gateway configurations for multiple providers.
+6. Mollie configuration with API key.
+7. Payment methods of the Mollie configuration.
+8. Reports with the payments of this year.
+9. Payment form in the block editor.
+10. Payment form on the frontend of a website.
+11. WooCommerce checkout with payment methods.
+12. Gravity Forms payment feed.
+13. Gravity Forms form with payment method field.
 
 == Changelog ==
 
 <!-- Start changelog -->
+
+### [11.6.1] - 2026-12-01
+
+#### Fixed
+
+- Pay.: fixed the payment status being requested three times for each exchange call (webhook), because the exchange controller was set up for each Pay. integration, including ING Checkout. ([pronamic/wp-pronamic-pay-pay-nl#30](https://github.com/pronamic/wp-pronamic-pay-pay-nl/pull/30))
+
+#### Composer
+
+- Changed `wp-pay-gateways/pay-nl` from `v4.8.0` to `v4.8.1`.
+  - Release notes: https://github.com/pronamic/wp-pronamic-pay-pay-nl/releases/tag/v4.8.1
+
+Full Changelog: [`v11.6.0...v11.6.1`][11.6.1]
+
+[11.6.1]: https://github.com/pronamic/wp-pronamic-pay/compare/v11.6.0...v11.6.1
+
+### [11.6.0] - 2026-12-01
+
+#### Added
+
+- Pay.: added support for exchange calls (webhooks), so payment statuses are also updated if the customer does not return to the website. ([pronamic/wp-pronamic-pay-pay-nl#5](https://github.com/pronamic/wp-pronamic-pay-pay-nl/issues/5))
+- Pay.: added support for refunds.
+- Pay.: added support for pending, expired, failed, on hold and authorized payment statuses.
+- Pay.: added payment methods Visa, Mastercard and American Express.
+- Pay.: added an optional token code setting for authentication.
+- Pay.: the payment method status is now based on the payment methods that are active at Pay.
+- Restrict Content Pro: added support for the "Change Level" feature, the Pronamic Pay subscription, including the payment mandate, is moved to the new membership and updated to the new membership level. ([pronamic/wp-pronamic-pay-restrict-content-pro#2](https://github.com/pronamic/wp-pronamic-pay-restrict-content-pro/issues/2))
+
+#### Changed
+
+- Pay.: switched to the Pay. Order API for payments.
+- Pay.: improved error messages for denied requests and rate limiting, and added Pay. error codes to error messages. ([pronamic/wp-pronamic-pay-pay-nl#12](https://github.com/pronamic/wp-pronamic-pay-pay-nl/issues/12))
+- Pay.: errors while updating the payment status are now added as payment note.
+- PHP errors thrown by a gateway while starting a payment are now handled the same way as exceptions. ([pronamic/wp-pay-core#269](https://github.com/pronamic/wp-pay-core/pull/269))
+
+#### Fixed
+
+- Fixed duplicate HTML `id` attributes on the customer fields in the gateway test meta box. ([pronamic/wp-pay-core#270](https://github.com/pronamic/wp-pay-core/pull/270))
+- Pay.: fixed empty error message if Pay. responds with an empty error detail, and duplicate text in error messages with violations.
+- Restrict Content Pro: fixed changing the recurring amount of a membership in the Restrict Content Pro admin, the new amount was not stored. ([pronamic/wp-pronamic-pay-restrict-content-pro#19](https://github.com/pronamic/wp-pronamic-pay-restrict-content-pro/issues/19))
+- Restrict Content Pro: fixed incorrect period of the first payment when an existing membership is renewed with auto renewal, which resulted in a second payment on the old expiration date. ([pronamic/wp-pronamic-pay-restrict-content-pro#28](https://github.com/pronamic/wp-pronamic-pay-restrict-content-pro/issues/28))
+- Restrict Content Pro: fixed a possible error on a failed recurring payment without a customer user ID.
+
+#### Composer
+
+- Changed `wp-pay-extensions/restrict-content-pro` from `v4.11.1` to `v5.0.0`.
+  - Added support for "Change Level", removed the bundled Mollie gateway and changed the text domain from `pronamic_ideal` to `pronamic-pay-restrict-content`.
+  - Release notes: https://github.com/pronamic/wp-pronamic-pay-restrict-content-pro/releases/tag/v5.0.0
+- Changed `wp-pay-gateways/pay-nl` from `v4.7.0` to `v4.8.0`.
+  - Added exchange calls (webhooks) and refunds, switched to the Pay. Order API and changed the text domain from `pronamic_ideal` to `pronamic-pay-pay-nl`.
+  - Release notes: https://github.com/pronamic/wp-pronamic-pay-pay-nl/releases/tag/v4.8.0
+- Changed `wp-pay/core` from `v4.35.0` to `v4.36.0`.
+  - Raised the minimum PHP version to 8.3, `Plugin::start_payment()` now catches `Throwable` and fixed duplicate HTML `id` attributes in the gateway test meta box.
+  - Release notes: https://github.com/pronamic/wp-pay-core/releases/tag/v4.36.0
+
+Full Changelog: [`v11.5.1...v11.6.0`][11.6.0]
+
+[11.6.0]: https://github.com/pronamic/wp-pronamic-pay/compare/v11.5.1...v11.6.0
 
 ### [11.5.1] - 2026-11-24
 

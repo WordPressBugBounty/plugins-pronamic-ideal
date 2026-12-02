@@ -1,0 +1,108 @@
+# Copyright (C) 2026 Pronamic
+# This file is distributed under the GPL-3.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Pronamic Pay with Pay. 4.8.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pronamic-pay-pay-nl\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-01T08:39:55+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: pronamic-pay-pay-nl\n"
+
+#. Plugin Name of the plugin
+#: pronamic-pay-pay-nl.php:3
+msgid "Pronamic Pay with Pay."
+msgstr ""
+
+#. Plugin URI of the plugin
+#: pronamic-pay-pay-nl.php:4
+msgid "https://github.com/pronamic/wp-pronamic-pay-pay-nl"
+msgstr ""
+
+#. Description of the plugin
+#: pronamic-pay-pay-nl.php:5
+msgid "Accept payments in WordPress via Pay. with the Pronamic Pay payment processing library."
+msgstr ""
+
+#. Author of the plugin
+#: pronamic-pay-pay-nl.php:11
+msgid "Pronamic"
+msgstr ""
+
+#. Author URI of the plugin
+#: pronamic-pay-pay-nl.php:12
+msgid "https://www.pronamic.eu/"
+msgstr ""
+
+#. translators: %s: error message
+#: src/Client.php:117
+#, php-format
+msgid "Request to Pay.nl failed: \"%s\"."
+msgstr ""
+
+#. translators: %s: HTTP status code
+#: src/Client.php:148
+#, php-format
+msgid "Unknown response from Pay.nl with status code %s."
+msgstr ""
+
+#. translators: %s: HTTP status code
+#: src/Client.php:172
+#, php-format
+msgid "Pay. denied the request (HTTP status code %s). Please check the token code, API token and service ID in the gateway configuration."
+msgstr ""
+
+#. translators: %s: HTTP status code
+#: src/Client.php:176
+#, php-format
+msgid "Too many requests to Pay. (HTTP status code %s). Please try again later."
+msgstr ""
+
+#. translators: %s: HTTP status code
+#: src/Client.php:180
+#, php-format
+msgid "Error response from Pay.nl with status code %s."
+msgstr ""
+
+#. translators: %d: Action Scheduler action ID
+#: src/ExchangeController.php:115
+#, php-format
+msgid "Pay. exchange call received. The payment status will be requested asynchronously via action ID %d."
+msgstr ""
+
+#: src/ExchangeController.php:120
+msgid "Pay. exchange call received. The payment status will be requested immediately."
+msgstr ""
+
+#: src/Gateway.php:481
+msgid "Unable to create refund for payment without transaction ID."
+msgstr ""
+
+#: src/Integration.php:96
+msgid "Token code"
+msgstr ""
+
+#: src/Integration.php:99
+msgid "Optional. Token code as mentioned at <strong>Merchant → Company information</strong> in the Pay. dashboard."
+msgstr ""
+
+#: src/Integration.php:105
+msgid "API token"
+msgstr ""
+
+#: src/Integration.php:108
+msgid "API token as mentioned at <strong>Merchant → Company information</strong> in the Pay. dashboard."
+msgstr ""
+
+#: src/Integration.php:114
+msgid "Service ID"
+msgstr ""
+
+#: src/Integration.php:117
+msgid "Service ID as mentioned at <strong>Settings → Sales locations</strong> in the Pay. dashboard."
+msgstr ""

@@ -788,7 +788,7 @@ return array(
     'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\WebhookController' => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/WebhookController.php',
     'Pronamic\\WordPress\\Pay\\Gateways\\PayNL\\Client' => $baseDir . '/packages/wp-pay-gateways/pay-nl/src/Client.php',
     'Pronamic\\WordPress\\Pay\\Gateways\\PayNL\\Config' => $baseDir . '/packages/wp-pay-gateways/pay-nl/src/Config.php',
-    'Pronamic\\WordPress\\Pay\\Gateways\\PayNL\\Error' => $baseDir . '/packages/wp-pay-gateways/pay-nl/src/Error.php',
+    'Pronamic\\WordPress\\Pay\\Gateways\\PayNL\\ExchangeController' => $baseDir . '/packages/wp-pay-gateways/pay-nl/src/ExchangeController.php',
     'Pronamic\\WordPress\\Pay\\Gateways\\PayNL\\Gateway' => $baseDir . '/packages/wp-pay-gateways/pay-nl/src/Gateway.php',
     'Pronamic\\WordPress\\Pay\\Gateways\\PayNL\\Integration' => $baseDir . '/packages/wp-pay-gateways/pay-nl/src/Integration.php',
     'Pronamic\\WordPress\\Pay\\Gateways\\PayNL\\Methods' => $baseDir . '/packages/wp-pay-gateways/pay-nl/src/Methods.php',

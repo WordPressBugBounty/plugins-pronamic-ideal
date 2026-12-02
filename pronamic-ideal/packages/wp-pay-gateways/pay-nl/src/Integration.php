@@ -11,14 +11,21 @@ use Pronamic\WordPress\Pay\Payments\Payment;
  * Copyright: 2005-2026 Pronamic
  * Company: Pronamic
  *
- * @version 2.0.4
+ * @version 3.0.0
  * @since   1.0.0
  */
 class Integration extends AbstractGatewayIntegration {
 	/**
+	 * Exchange controller, shared by all Pay. integrations.
+	 *
+	 * @var ExchangeController|null
+	 */
+	private static $exchange_controller;
+
+	/**
 	 * Construct Pay.nl integration.
 	 *
-	 * @param array $args Arguments.
+	 * @param array<string, mixed> $args Arguments.
 	 */
 	public function __construct( $args = [] ) {
 		$args = wp_parse_args(
@@ -32,6 +39,13 @@ class Integration extends AbstractGatewayIntegration {
 				'register_url'  => 'https://www.pay.nl/registreren/?id=M-7393-3100',
 				'provider'      => 'pay_nl',
 				'manual_url'    => 'https://www.pronamicpay.com/en/manuals/how-to-connect-pay-nl-to-wordpress-with-pronamic-pay/',
+				'supports'      => [
+					'payment_status_request',
+					'refunds',
+					'webhook',
+					'webhook_log',
+					'webhook_no_config',
+				],
 			]
 		);
 
@@ -41,29 +55,66 @@ class Integration extends AbstractGatewayIntegration {
 	}
 
 	/**
+	 * Setup gateway integration.
+	 *
+	 * @return void
+	 */
+	public function setup() {
+		// Check if dependencies are met and integration is active.
+		if ( ! $this->is_active() ) {
+			return;
+		}
+
+		/**
+		 * Exchange controller.
+		 *
+		 * The exchange route and status check are not specific to an integration,
+		 * so these are set up once. Plugins can register multiple Pay. integrations,
+		 * for example for ING Checkout, and each extra setup would result in an
+		 * extra status request at Pay. for every exchange call.
+		 */
+		if ( null !== self::$exchange_controller ) {
+			return;
+		}
+
+		self::$exchange_controller = new ExchangeController();
+
+		self::$exchange_controller->setup();
+	}
+
+	/**
 	 * Get settings fields.
 	 *
-	 * @return array
+	 * @return array<int, array<string, mixed>>
 	 */
 	public function get_settings_fields() {
 		$fields = [];
 
 		$fields[] = [
 			'section'  => 'general',
-			'meta_key' => '_pronamic_gateway_pay_nl_token',
-			'title'    => \__( 'Token', 'pronamic-ideal' ),
+			'meta_key' => '_pronamic_gateway_pay_nl_token_code',
+			'title'    => \__( 'Token code', 'pronamic-ideal' ),
 			'type'     => 'text',
 			'classes'  => [ 'regular-text', 'code' ],
-			'tooltip'  => \__( 'Token as mentioned at <strong>Merchant → API Tokens</strong> in the Pay. dashboard.', 'pronamic-ideal' ),
+			'tooltip'  => \__( 'Optional. Token code as mentioned at <strong>Merchant → Company information</strong> in the Pay. dashboard.', 'pronamic-ideal' ),
+		];
+
+		$fields[] = [
+			'section'  => 'general',
+			'meta_key' => '_pronamic_gateway_pay_nl_token',
+			'title'    => \__( 'API token', 'pronamic-ideal' ),
+			'type'     => 'text',
+			'classes'  => [ 'regular-text', 'code' ],
+			'tooltip'  => \__( 'API token as mentioned at <strong>Merchant → Company information</strong> in the Pay. dashboard.', 'pronamic-ideal' ),
 		];
 
 		$fields[] = [
 			'section'  => 'general',
 			'meta_key' => '_pronamic_gateway_pay_nl_service_id',
-			'title'    => \__( 'Sales location code', 'pronamic-ideal' ),
+			'title'    => \__( 'Service ID', 'pronamic-ideal' ),
 			'type'     => 'text',
 			'classes'  => [ 'regular-text', 'code' ],
-			'tooltip'  => \__( 'Sales location code as mentioned at <strong>Settings → Sales locations</strong> in the Pay. dashboard.', 'pronamic-ideal' ),
+			'tooltip'  => \__( 'Service ID as mentioned at <strong>Settings → Sales locations</strong> in the Pay. dashboard.', 'pronamic-ideal' ),
 		];
 
 		return $fields;
@@ -89,11 +140,18 @@ class Integration extends AbstractGatewayIntegration {
 		);
 	}
 
+	/**
+	 * Get config.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return Config
+	 */
 	public function get_config( $post_id ) {
 		$config = new Config();
 
-		$config->token      = get_post_meta( $post_id, '_pronamic_gateway_pay_nl_token', true );
-		$config->service_id = get_post_meta( $post_id, '_pronamic_gateway_pay_nl_service_id', true );
+		$config->token_code = $this->get_meta( $post_id, 'pay_nl_token_code' );
+		$config->token      = $this->get_meta( $post_id, 'pay_nl_token' );
+		$config->service_id = $this->get_meta( $post_id, 'pay_nl_service_id' );
 
 		return $config;
 	}

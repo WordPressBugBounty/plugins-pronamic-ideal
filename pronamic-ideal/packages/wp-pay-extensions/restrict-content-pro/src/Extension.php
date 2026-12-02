@@ -25,7 +25,7 @@ use WP_Query;
  * Extension class
  *
  * @link https://plugins.trac.wordpress.org/browser/restrict-content/tags/3.2.10/core/includes/gateways/class-rcp-payment-gateways.php#L47
- * @phpstan-type RestrictContentProGatewayRegistration array{label: string, admin_label: string, class: class-string}
+ * @phpstan-type RestrictContentProGatewayRegistration array{label: string, admin_label: string, class: class-string<\RCP_Payment_Gateway>}
  * @phpstan-type RestrictContentProPaymentObject object{id: int, membership_id: int, status: string}
  */
 class Extension extends AbstractPluginIntegration {
@@ -425,7 +425,13 @@ class Extension extends AbstractPluginIntegration {
 
 				$rcp_gateway->membership = $rcp_membership;
 
-				$member = new \RCP_Member( $payment->get_customer()->get_user_id() );
+				$user_id = $payment->get_customer()?->get_user_id();
+
+				if ( null === $user_id ) {
+					return;
+				}
+
+				$member = new \RCP_Member( $user_id );
 
 				\do_action( 'rcp_recurring_payment_failed', $member, $rcp_gateway );
 

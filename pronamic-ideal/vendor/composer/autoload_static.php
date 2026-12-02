@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit602da0bfb1e251830d3db8e5c83f6b03
+class ComposerStaticInitd415c87a6b6d3c5b72f38054d435d8b3
 {
     public static $files = array (
         '509f66d930a3f0b7d9b65b22aa319565' => __DIR__ . '/../..' . '/packages/wp-pay/core/includes/functions.php',
@@ -1034,7 +1034,7 @@ class ComposerStaticInit602da0bfb1e251830d3db8e5c83f6b03
         'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\WebhookController' => __DIR__ . '/../..' . '/packages/wp-pay-gateways/omnikassa-2/src/WebhookController.php',
         'Pronamic\\WordPress\\Pay\\Gateways\\PayNL\\Client' => __DIR__ . '/../..' . '/packages/wp-pay-gateways/pay-nl/src/Client.php',
         'Pronamic\\WordPress\\Pay\\Gateways\\PayNL\\Config' => __DIR__ . '/../..' . '/packages/wp-pay-gateways/pay-nl/src/Config.php',
-        'Pronamic\\WordPress\\Pay\\Gateways\\PayNL\\Error' => __DIR__ . '/../..' . '/packages/wp-pay-gateways/pay-nl/src/Error.php',
+        'Pronamic\\WordPress\\Pay\\Gateways\\PayNL\\ExchangeController' => __DIR__ . '/../..' . '/packages/wp-pay-gateways/pay-nl/src/ExchangeController.php',
         'Pronamic\\WordPress\\Pay\\Gateways\\PayNL\\Gateway' => __DIR__ . '/../..' . '/packages/wp-pay-gateways/pay-nl/src/Gateway.php',
         'Pronamic\\WordPress\\Pay\\Gateways\\PayNL\\Integration' => __DIR__ . '/../..' . '/packages/wp-pay-gateways/pay-nl/src/Integration.php',
         'Pronamic\\WordPress\\Pay\\Gateways\\PayNL\\Methods' => __DIR__ . '/../..' . '/packages/wp-pay-gateways/pay-nl/src/Methods.php',
@@ -1620,9 +1620,9 @@ class ComposerStaticInit602da0bfb1e251830d3db8e5c83f6b03
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit602da0bfb1e251830d3db8e5c83f6b03::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit602da0bfb1e251830d3db8e5c83f6b03::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit602da0bfb1e251830d3db8e5c83f6b03::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitd415c87a6b6d3c5b72f38054d435d8b3::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitd415c87a6b6d3c5b72f38054d435d8b3::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitd415c87a6b6d3c5b72f38054d435d8b3::$classMap;
 
         }, null, ClassLoader::class);
     }
