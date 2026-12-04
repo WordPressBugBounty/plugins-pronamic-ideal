@@ -12,10 +12,12 @@ namespace Pronamic\WordPress\Pay\Extensions\MemberPress;
 
 use MeprOptions;
 use MeprProduct;
+use MeprRequestErrors;
 use MeprSubscription;
 use MeprTransaction;
 use MeprUtils;
 use Pronamic\WordPress\Pay\AbstractPluginIntegration;
+use Pronamic\WordPress\Pay\Core\PaymentMethod;
 use Pronamic\WordPress\Pay\Payments\PaymentStatus;
 use Pronamic\WordPress\Pay\Extensions\MemberPress\Gateways\Gateway;
 use Pronamic\WordPress\Pay\Payments\Payment;
@@ -29,13 +31,6 @@ use Pronamic\WordPress\Pay\Subscriptions\SubscriptionStatus;
  * @since   1.0.0
  */
 class Extension extends AbstractPluginIntegration {
-	/**
-	 * The slug of this addon
-	 *
-	 * @var string
-	 */
-	const SLUG = 'memberpress';
-
 	/**
 	 * Construct MemberPress plugin integration.
 	 *
@@ -69,6 +64,7 @@ class Extension extends AbstractPluginIntegration {
 	/**
 	 * Setup.
 	 */
+	#[\Override]
 	public function setup() {
 		\add_filter( 'pronamic_subscription_source_description_memberpress_subscription', $this->subscription_source_description( ... ), 10, 2 );
 		\add_filter( 'pronamic_payment_source_description_memberpress_transaction', $this->source_description( ... ), 10, 2 );
@@ -86,11 +82,13 @@ class Extension extends AbstractPluginIntegration {
 
 		\add_action( 'pronamic_payment_status_update', $this->maybe_update_memberpress_subscription_gateway( ... ), 10, 1 );
 		\add_action( 'pronamic_pay_new_payment', $this->maybe_create_memberpress_transaction( ... ), 10, 1 );
+		\add_action( 'pronamic_pay_new_payment', $this->maybe_store_chosen_payment_method( ... ), 10, 1 );
 		\add_action( 'pronamic_pay_update_payment', $this->maybe_record_memberpress_transaction_refund( ... ), 10, 1 );
 
 		\add_action( 'pronamic_subscription_status_update_memberpress_subscription', $this->subscription_status_update( ... ), 10, 1 );
 		\add_filter( 'pronamic_subscription_source_text_memberpress_subscription', $this->subscription_source_text( ... ), 10, 2 );
 		\add_filter( 'pronamic_subscription_source_url_memberpress_subscription', $this->subscription_source_url( ... ), 10, 2 );
+		\add_filter( 'pronamic_pay_subscription_mandate_payment_methods', $this->subscription_mandate_payment_methods( ... ), 10, 2 );
 
 		\add_filter( 'pronamic_payment_source_text_memberpress_transaction', $this->source_text( ... ), 10, 2 );
 		\add_filter( 'pronamic_payment_source_url_memberpress_transaction', $this->source_url( ... ), 10, 2 );
@@ -98,6 +96,8 @@ class Extension extends AbstractPluginIntegration {
 		\add_action( 'mepr_subscription_pre_delete', $this->subscription_pre_delete( ... ), 10, 1 );
 
 		\add_action( 'mepr_subscription_saved', $this->memberpress_subscription_saved( ... ), 10, 1 );
+
+		\add_filter( 'mepr_options_helper_payment_methods', $this->memberpress_payment_methods( ... ), 10, 3 );
 
 		// MemberPress subscription email parameters.
 		\add_filter( 'mepr_subscription_email_params', $this->subscription_email_params( ... ), 10, 2 );
@@ -131,6 +131,46 @@ class Extension extends AbstractPluginIntegration {
 	}
 
 	/**
+	 * Leave the gateways that can not create subscriptions out of the payment
+	 * methods of a recurring membership.
+	 *
+	 * MemberPress does not check the `create-subscriptions` capability when it
+	 * lists the payment methods of a membership, it uses this filter itself to
+	 * leave out the gateways that are not connected. For a paid trial a
+	 * gateway without the `subscription-trial-payment` capability still
+	 * creates the subscription after the separate trial payment, so a
+	 * membership with a trial is no exception.
+	 *
+	 * @link https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/93
+	 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/controllers/MeprCheckoutCtrl.php#L549-L554
+	 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/controllers/MeprCheckoutCtrl.php#L1171-L1186
+	 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/helpers/MeprOptionsHelper.php#L440-L444
+	 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/lib/MeprBaseGateway.php#L555-L565
+	 * @param string[]         $payment_method_ids MemberPress payment method IDs.
+	 * @param string           $field_name         Field name.
+	 * @param MeprProduct|null $product            Membership.
+	 * @return string[]
+	 */
+	public function memberpress_payment_methods( $payment_method_ids, $field_name, $product = null ) {
+		if ( ! $product instanceof MeprProduct || $product->is_one_time_payment() ) {
+			return $payment_method_ids;
+		}
+
+		$mepr_options = MeprOptions::fetch();
+
+		return \array_values(
+			\array_filter(
+				$payment_method_ids,
+				function ( $payment_method_id ) use ( $mepr_options ) {
+					$memberpress_gateway = $mepr_options->payment_method( $payment_method_id );
+
+					return ! $memberpress_gateway instanceof Gateway || $memberpress_gateway->can( 'create-subscriptions' );
+				}
+			)
+		);
+	}
+
+	/**
 	 * Hide MemberPress columns for payments and subscriptions.
 	 *
 	 * @link https://gitlab.com/pronamic/memberpress/blob/1.2.4/app/controllers/MeprAppCtrl.php#L129-146
@@ -156,8 +196,6 @@ class Extension extends AbstractPluginIntegration {
 	 * @return string
 	 */
 	public function redirect_url( $url, Payment $payment ) {
-		global $transaction;
-
 		$transaction_id = $payment->get_source_id();
 
 		$transaction = new MeprTransaction( $transaction_id );
@@ -166,16 +204,18 @@ class Extension extends AbstractPluginIntegration {
 			case PaymentStatus::CANCELLED:
 			case PaymentStatus::EXPIRED:
 			case PaymentStatus::FAILURE:
+				/**
+				 * Show the error on the membership page, so the customer
+				 * can check out again, as the PayPal Commerce gateway does.
+				 *
+				 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/gateways/MeprPayPalCommerceGateway.php#L2155-L2161
+				 */
 				$product = $transaction->product();
 
-				$url = add_query_arg(
+				$url = MeprRequestErrors::keep(
+					'checkout',
 					[
-						'action'   => 'payment_form',
-						'txn'      => $transaction->trans_num,
-						'errors'   => [
-							__( 'Payment failed. Please try again.', 'pronamic-ideal' ),
-						],
-						'_wpnonce' => wp_create_nonce( 'mepr_payment_form' ),
+						__( 'Payment failed. Please try again.', 'pronamic-ideal' ),
 					],
 					$product->url()
 				);
@@ -195,6 +235,17 @@ class Extension extends AbstractPluginIntegration {
 					'trans_num'     => $transaction->trans_num,
 				];
 
+				/**
+				 * Subscription ID, as in the thank-you URL of the checkout.
+				 *
+				 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/controllers/MeprCheckoutCtrl.php#L1124-L1138
+				 */
+				$memberpress_subscription = $transaction->subscription();
+
+				if ( $memberpress_subscription instanceof MeprSubscription ) {
+					$args['subscr_id'] = $memberpress_subscription->subscr_id;
+				}
+
 				$url = $mepr_options->thankyou_page_url( http_build_query( $args ) );
 
 				break;
@@ -204,6 +255,32 @@ class Extension extends AbstractPluginIntegration {
 		}
 
 		return $url;
+	}
+
+	/**
+	 * Store the payment method that the member chose on the mandate page.
+	 *
+	 * The gateway can replace the payment method of the payment with the
+	 * method that the payment provider reports, Mollie reports `ideal` for
+	 * `direct_debit_ideal` and `card` for `credit_card`. The MemberPress
+	 * gateway follows the payment method that the member chose.
+	 *
+	 * @link https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/84
+	 * @param Payment $payment Payment.
+	 * @return void
+	 */
+	public function maybe_store_chosen_payment_method( Payment $payment ) {
+		if ( 'subscription_payment_method_change' !== $payment->get_source() ) {
+			return;
+		}
+
+		$payment_method = $payment->get_payment_method();
+
+		if ( null === $payment_method ) {
+			return;
+		}
+
+		\update_post_meta( (int) $payment->get_id(), '_pronamic_payment_memberpress_payment_method', $payment_method );
 	}
 
 	/**
@@ -248,6 +325,8 @@ class Extension extends AbstractPluginIntegration {
 			 */
 			$memberpress_gateways = MeprOptions::fetch()->payment_methods();
 
+			$payment_method = $payment->get_meta( 'memberpress_payment_method' ) ?? $payment->get_payment_method();
+
 			foreach ( $memberpress_gateways as $memberpress_gateway ) {
 				if ( ! $memberpress_gateway instanceof Gateway ) {
 					continue;
@@ -257,7 +336,7 @@ class Extension extends AbstractPluginIntegration {
 					$memberpress_subscription->gateway = $memberpress_gateway->id;
 				}
 
-				if ( $payment->get_payment_method() === $memberpress_gateway->get_payment_method() ) {
+				if ( $payment_method === $memberpress_gateway->get_payment_method() ) {
 					$memberpress_subscription->gateway = $memberpress_gateway->id;
 
 					break;
@@ -269,6 +348,44 @@ class Extension extends AbstractPluginIntegration {
 			 */
 			$memberpress_subscription->store();
 		}
+	}
+
+	/**
+	 * Limit the payment methods on the subscription mandate page to the
+	 * payment methods of the active MemberPress gateways, so the MemberPress
+	 * subscription gateway can follow a payment method change.
+	 *
+	 * @link https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/19
+	 * @param PaymentMethod[] $payment_methods Payment methods.
+	 * @param Subscription    $subscription    Subscription.
+	 * @return PaymentMethod[]
+	 */
+	public function subscription_mandate_payment_methods( $payment_methods, Subscription $subscription ) {
+		if ( 'memberpress_subscription' !== $subscription->get_source() ) {
+			return $payment_methods;
+		}
+
+		$memberpress_payment_methods = [];
+
+		foreach ( MeprOptions::fetch()->payment_methods() as $memberpress_gateway ) {
+			if ( ! $memberpress_gateway instanceof Gateway ) {
+				continue;
+			}
+
+			/**
+			 * The general Pronamic gateway accepts every payment method.
+			 */
+			if ( null === $memberpress_gateway->get_payment_method() ) {
+				return $payment_methods;
+			}
+
+			$memberpress_payment_methods[] = $memberpress_gateway->get_payment_method();
+		}
+
+		return \array_filter(
+			$payment_methods,
+			fn( PaymentMethod $payment_method ) => \in_array( $payment_method->get_id(), $memberpress_payment_methods, true )
+		);
 	}
 
 	/**
@@ -316,6 +433,19 @@ class Extension extends AbstractPluginIntegration {
 
 		$memberpress_transaction = new MeprTransaction();
 
+		/**
+		 * The status follows the `mollie_sequence_type` meta. The meta has the
+		 * name of Mollie, but Pronamic Pay core sets it to `recurring`, for
+		 * every gateway, on a payment that it collects without the member: a
+		 * follow-up payment and a payment that an administrator starts for a
+		 * period. The member keeps access while such a payment is in progress.
+		 * A payment that the member starts on the renewal page does not have
+		 * the meta, its transaction is pending until the member has paid.
+		 *
+		 * @link https://github.com/pronamic/wp-pay-core/blob/v4.37.0/src/Subscriptions/SubscriptionsFollowUpPaymentsController.php#L331
+		 * @link https://github.com/pronamic/wp-pay-core/blob/v4.37.0/src/Admin/AdminSubscriptionPostType.php#L199
+		 * @link https://github.com/pronamic/wp-pay-core/blob/v4.37.0/src/Subscriptions/SubscriptionsModule.php#L391-L432
+		 */
 		$memberpress_transaction->user_id         = $memberpress_subscription->user_id;
 		$memberpress_transaction->product_id      = $memberpress_subscription->product_id;
 		$memberpress_transaction->txn_type        = MeprTransaction::$subscription_confirmation_str;
@@ -390,7 +520,8 @@ class Extension extends AbstractPluginIntegration {
 			return;
 		}
 
-		$memberpress_transaction->status = MeprTransaction::$refunded_str;
+		$memberpress_transaction->status      = MeprTransaction::$refunded_str;
+		$memberpress_transaction->refunded_at = MeprUtils::db_now();
 
 		$memberpress_transaction->store();
 
@@ -433,11 +564,13 @@ class Extension extends AbstractPluginIntegration {
 			$memberpress_gateway->downgraded_sub( $memberpress_item, $event_txn );
 		} else {
 			/**
-			 * New subscription.
+			 * New subscription, with the new subscription notices for a
+			 * subscription as in the gateways of MemberPress.
 			 *
-			 * @link https://github.com/wp-premium/memberpress/blob/1.9.21/app/lib/MeprBaseGateway.php#L624-L634
+			 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/lib/MeprBaseGateway.php#L1075-L1086
+			 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/lib/MeprBaseRealGateway.php#L258-L264
 			 */
-			$memberpress_gateway->new_sub( $memberpress_item );
+			$memberpress_gateway->new_sub( $memberpress_item, $memberpress_item instanceof MeprSubscription );
 		}
 	}
 
@@ -456,7 +589,19 @@ class Extension extends AbstractPluginIntegration {
 		}
 
 		foreach ( $subscriptions as $subscription ) {
+			/**
+			 * Rebuilding the phases sets the next payment date to the start
+			 * of the first phase if it is empty, as after the last period.
+			 * The next payment date of an existing subscription is kept, so
+			 * the first period is not paid again.
+			 *
+			 * @link https://github.com/pronamic/wp-pay-core/blob/v4.36.0/src/Subscriptions/Subscription.php#L680-L686
+			 */
+			$next_payment_date = $subscription->get_next_payment_date();
+
 			Pronamic::update_subscription_phases( $subscription, $memberpress_subscription );
+
+			$subscription->set_next_payment_date( $next_payment_date );
 
 			$subscription->save();
 		}
@@ -483,7 +628,7 @@ class Extension extends AbstractPluginIntegration {
 
 		/**
 		 * We don't update MemberPress transactions that already have the
-		 * status 'failed' or 'complete'.
+		 * status 'complete'.
 		 */
 		if ( MemberPress::transaction_has_status(
 			$memberpress_transaction,
@@ -507,13 +652,52 @@ class Extension extends AbstractPluginIntegration {
 		}
 
 		/**
+		 * MemberPress subscription.
+		 *
+		 * @link https://github.com/wp-premium/memberpress/blob/1.9.21/app/models/MeprTransaction.php#L605-L620
+		 */
+		$memberpress_subscription = $memberpress_transaction->subscription();
+
+		/**
+		 * A follow-up payment renews an existing subscription, it is not a
+		 * signup, upgrade or downgrade. The transaction of the first payment
+		 * is the first transaction of the MemberPress subscription, the
+		 * transactions of follow-up payments, automatic and manual renewals,
+		 * are created later.
+		 *
+		 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/models/MeprSubscription.php#L2854-L2888
+		 */
+		$is_follow_up_payment = (
+			$memberpress_subscription instanceof MeprSubscription
+				&&
+			(int) $memberpress_subscription->first_txn_id !== (int) $memberpress_transaction->id
+		);
+
+		/**
 		 * Ok.
 		 */
 		switch ( $payment->get_status() ) {
 			case PaymentStatus::FAILURE:
 			case PaymentStatus::CANCELLED:
 			case PaymentStatus::EXPIRED:
-				$memberpress_gateway->record_payment_failure();
+				/**
+				 * A refunded transaction was paid by another payment of the
+				 * transaction, MemberPress processes the payment form again
+				 * while the transaction is pending. The gateways of
+				 * MemberPress look up the transaction of a failed payment by
+				 * the ID of that payment in the transaction number, which is
+				 * the ID of the paid payment once the transaction is paid.
+				 * A payment that was not paid does not change the paid, and
+				 * later refunded, transaction there.
+				 *
+				 * @link https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/121
+				 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/lib/MeprBaseGateway.php#L512-L521
+				 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/gateways/MeprStripeGateway.php#L3310-L3318
+				 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/gateways/MeprPayPalStandardGateway.php#L483-L490
+				 */
+				if ( MeprTransaction::$refunded_str === $memberpress_transaction->status ) {
+					break;
+				}
 
 				$memberpress_transaction->txn_type = MeprTransaction::$payment_str;
 				$memberpress_transaction->status   = MeprTransaction::$failed_str;
@@ -521,13 +705,40 @@ class Extension extends AbstractPluginIntegration {
 				$memberpress_transaction->store();
 
 				/**
-				 * MemberPress subscription.
+				 * A first payment that is cancelled or expired was not
+				 * completed by the customer, as when returning from PayPal
+				 * without paying. The gateways of MemberPress do not send
+				 * failed transaction notices in that case.
 				 *
-				 * @link https://github.com/wp-premium/memberpress/blob/1.9.21/app/models/MeprTransaction.php#L605-L620
+				 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/gateways/MeprPayPalStandardGateway.php#L1753-L1780
 				 */
-				$memberpress_subscription = $memberpress_transaction->subscription();
+				if ( ! $is_follow_up_payment && PaymentStatus::FAILURE !== $payment->get_status() ) {
+					break;
+				}
 
-				if ( $memberpress_subscription instanceof MeprSubscription ) {
+				/**
+				 * The gateways of MemberPress expire the transactions of the
+				 * subscription for a failed payment, which is always the
+				 * latest transaction there. The status of an earlier payment
+				 * can change after a later renewal is paid, as a failed
+				 * direct debit. The transaction of that renewal must not
+				 * expire, so only expire if the latest transaction failed.
+				 *
+				 * A cancelled or expired payment was not completed by the
+				 * member, as a renewal on the renewal page that is cancelled
+				 * at the bank. It does not take away the paid period.
+				 *
+				 * @link https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/25
+				 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/gateways/MeprStripeGateway.php#L3372-L3379
+				 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/models/MeprSubscription.php#L1909-L1923
+				 */
+				if (
+					PaymentStatus::FAILURE === $payment->get_status()
+						&&
+					$memberpress_subscription instanceof MeprSubscription
+						&&
+					$memberpress_subscription->latest_txn_failed()
+				) {
 					$memberpress_subscription->expire_txns();
 
 					$memberpress_subscription->store();
@@ -543,29 +754,42 @@ class Extension extends AbstractPluginIntegration {
 
 				break;
 			case PaymentStatus::SUCCESS:
-				$memberpress_gateway->record_payment();
-
 				$memberpress_transaction->trans_num = $payment->get_transaction_id();
 				$memberpress_transaction->txn_type  = MeprTransaction::$payment_str;
 				$memberpress_transaction->status    = MeprTransaction::$complete_str;
 
-				$this->process_transition( $memberpress_transaction, $memberpress_gateway );
+				/**
+				 * The upgrade and downgrade logic of MemberPress cancels the
+				 * old subscription of the member in the group. As in the
+				 * gateways of MemberPress it runs for the first payment only
+				 * and once: for the subscription, or for the transaction of
+				 * a one-time payment.
+				 *
+				 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/lib/MeprBaseRealGateway.php#L191-L358
+				 */
+				if ( ! $is_follow_up_payment && ! $memberpress_subscription instanceof MeprSubscription ) {
+					$this->process_transition( $memberpress_transaction, $memberpress_gateway );
+				}
 
 				$memberpress_transaction->store();
-
-				/**
-				 * MemberPress subscription.
-				 *
-				 * @link https://github.com/wp-premium/memberpress/blob/1.9.21/app/models/MeprTransaction.php#L605-L620
-				 */
-				$memberpress_subscription = $memberpress_transaction->subscription();
 
 				if ( $memberpress_subscription instanceof MeprSubscription ) {
 					$memberpress_subscription->status = MeprSubscription::$active_str;
 
-					$this->process_transition( $memberpress_subscription, $memberpress_gateway );
+					if ( ! $is_follow_up_payment ) {
+						$this->process_transition( $memberpress_subscription, $memberpress_gateway );
+					}
 
 					$memberpress_subscription->store();
+
+					/**
+					 * If a limit is set on the payment cycles, MemberPress
+					 * cancels the subscription once the limit is reached.
+					 *
+					 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/lib/MeprBaseRealGateway.php#L350-L352
+					 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/models/MeprSubscription.php#L1449-L1481
+					 */
+					$memberpress_subscription->limit_payment_cycles();
 				}
 
 				/**
@@ -573,7 +797,7 @@ class Extension extends AbstractPluginIntegration {
 				 *
 				 * @link https://github.com/wp-premium/memberpress/blob/1.9.21/app/lib/MeprUtils.php#L1361-L1390
 				 */
-				if ( 'recurring' !== $payment->get_meta( 'mollie_sequence_type' ) ) {
+				if ( ! $is_follow_up_payment ) {
 					MeprUtils::send_signup_notices( $memberpress_transaction );
 				}
 
@@ -601,14 +825,23 @@ class Extension extends AbstractPluginIntegration {
 	}
 
 	/**
-	 * Perform limit reached actions on subscription completion.
+	 * Perform limit reached actions on subscription completion and record
+	 * the cancellation of a subscription in MemberPress.
 	 *
+	 * The status "On hold" is not passed on as a pause: Pronamic Pay also
+	 * puts a subscription on hold after a failed payment, the gateways of
+	 * MemberPress do not pause a subscription then.
+	 *
+	 * @link https://github.com/pronamic/wp-pay-core/blob/v4.37.0/src/Subscriptions/SubscriptionsModule.php#L150-L169
+	 * @link https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/91
 	 * @param Subscription $pronamic_subscription Subscription.
 	 * @return void
 	 */
 	public function subscription_status_update( Subscription $pronamic_subscription ) {
 		// Check status.
-		if ( SubscriptionStatus::COMPLETED != $pronamic_subscription->get_status() ) {
+		$status = $pronamic_subscription->get_status();
+
+		if ( ! \in_array( $status, [ SubscriptionStatus::CANCELLED, SubscriptionStatus::COMPLETED ], true ) ) {
 			return;
 		}
 
@@ -621,7 +854,81 @@ class Extension extends AbstractPluginIntegration {
 			return;
 		}
 
-		$memberpress_subscription->limit_reached_actions();
+		if ( SubscriptionStatus::COMPLETED === $status ) {
+			/**
+			 * MemberPress cancels the subscription when the payment of the
+			 * last payment cycle is recorded, and the limit reached actions
+			 * run in the recording of that cancellation. The Pronamic
+			 * subscription completes after that, the actions do not run a
+			 * second time for the cancelled MemberPress subscription.
+			 *
+			 * The limit can also be reached without a payment that this
+			 * extension records, as with a transaction that an administrator
+			 * completes in MemberPress. The actions then run here.
+			 *
+			 * @see self::status_update()
+			 * @see Gateway::record_cancel_subscription()
+			 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/models/MeprSubscription.php#L1449-L1481
+			 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/controllers/MeprTransactionsCtrl.php#L268-L351
+			 * @link https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/92
+			 */
+			if ( MeprSubscription::$cancelled_str !== $memberpress_subscription->status ) {
+				$memberpress_subscription->limit_reached_actions();
+			}
+
+			return;
+		}
+
+		/**
+		 * MemberPress deletes the subscription without a cancellation, the
+		 * Pronamic subscription is cancelled to stop the payments.
+		 *
+		 * @see self::subscription_pre_delete()
+		 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/models/MeprSubscription.php#L262-L287
+		 */
+		if ( \doing_action( 'mepr_subscription_pre_delete' ) ) {
+			return;
+		}
+
+		/**
+		 * The cancellation is recorded as the gateways of MemberPress do
+		 * when the payment provider reports it, with the gateway of the
+		 * MemberPress subscription.
+		 *
+		 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/gateways/MeprPayPalStandardGateway.php#L957-L988
+		 */
+		$memberpress_gateway = $memberpress_subscription->payment_method();
+
+		if ( ! $memberpress_gateway instanceof Gateway ) {
+			return;
+		}
+
+		/**
+		 * A cancellation that starts in MemberPress is recorded before the
+		 * Pronamic subscription is cancelled, it is not recorded again, as
+		 * in the gateways of MemberPress.
+		 *
+		 * @see Gateway::process_cancel_subscription()
+		 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/gateways/MeprPayPalStandardGateway.php#L971-L974
+		 */
+		if ( MeprSubscription::$cancelled_str === $memberpress_subscription->status ) {
+			return;
+		}
+
+		/**
+		 * This cancellation did not start in MemberPress, so an `expire` or
+		 * `silent` flag in the request is not from MemberPress. A member can
+		 * add them to the URL of the cancel page of Pronamic Pay, to run the
+		 * action for the limit of payment cycles or to cancel without the
+		 * notices. MemberPress removes its flags from the request of a
+		 * member in the same way.
+		 *
+		 * @see Gateway::record_cancel_subscription()
+		 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/controllers/MeprAccountCtrl.php#L789-L801
+		 */
+		unset( $_REQUEST['expire'], $_REQUEST['silent'] );
+
+		$memberpress_gateway->record_cancel_subscription( $memberpress_subscription );
 	}
 
 	/**
@@ -631,9 +938,21 @@ class Extension extends AbstractPluginIntegration {
 	 * @return void
 	 */
 	public function subscription_pre_delete( $subscription_id ) {
-		$subscription = get_pronamic_subscription_by_meta( '_pronamic_subscription_source_id', (string) $subscription_id );
+		/**
+		 * MemberPress passes ID `0` when the subscription to delete does
+		 * not exist, the lookup below would then not filter on source ID.
+		 *
+		 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/models/MeprSubscription.php#L262-L287
+		 */
+		if ( empty( $subscription_id ) ) {
+			return;
+		}
 
-		if ( ! $subscription ) {
+		$subscriptions = \get_pronamic_subscriptions_by_source( 'memberpress_subscription', (string) $subscription_id );
+
+		$subscription = \reset( $subscriptions );
+
+		if ( false === $subscription ) {
 			return;
 		}
 

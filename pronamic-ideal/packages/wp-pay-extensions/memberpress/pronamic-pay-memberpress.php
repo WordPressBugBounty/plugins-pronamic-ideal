@@ -4,9 +4,9 @@
  * Plugin URI: https://www.pronamic.eu/plugins/pronamic-pay-memberpress/
  * Description: Extend the Pronamic Pay plugin with MemberPress support to receive payments through a variety of payment providers.
  *
- * Version: 4.11.2
- * Requires at least: 4.7
- * Requires PHP: 8.2
+ * Version: 5.0.0
+ * Requires at least: 6.8
+ * Requires PHP: 8.3
  *
  * Author: Pronamic
  * Author URI: https://www.pronamic.eu/
@@ -52,7 +52,13 @@ if ( \file_exists( $autoload_path ) ) {
 			}
 		}
 
-		$integrations[] = new \Pronamic\WordPress\Pay\Extensions\MemberPress\Extension();
+		/**
+		 * Pronamic Pay adds the integrations it bundles by class name, if
+		 * that key does not exist yet.
+		 *
+		 * @link https://github.com/pronamic/wp-pronamic-pay/blob/v11.6.1/pronamic-ideal.php#L95-L120
+		 */
+		$integrations[ \Pronamic\WordPress\Pay\Extensions\MemberPress\Extension::class ] = new \Pronamic\WordPress\Pay\Extensions\MemberPress\Extension();
 
 		return $integrations;
 	},

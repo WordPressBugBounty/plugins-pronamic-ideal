@@ -17,8 +17,7 @@ use WP_Query;
 /**
  * Upgrade 3.1.0
  *
- * @version 3.1.0
- * @since   3.1.0
+ * @since 3.1.0
  */
 class Upgrade310 extends Upgrade {
 	/**
@@ -39,6 +38,7 @@ class Upgrade310 extends Upgrade {
 	 *
 	 * @return void
 	 */
+	#[\Override]
 	public function execute() {
 		\as_enqueue_async_action( 'pronamic_pay_memberpress_upgrade_3_1_0', [], 'pronamic-pay' );
 	}

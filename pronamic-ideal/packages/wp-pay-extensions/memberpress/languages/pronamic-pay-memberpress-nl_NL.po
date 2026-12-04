@@ -1,0 +1,272 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Pronamic Pay MemberPress Add-On 4.11.2\n"
+"Report-Msgid-Bugs-To: https://github.com/pronamic/wp-pronamic-pay-"
+"memberpress/issues\n"
+"POT-Creation-Date: 2026-12-02T13:54:56+00:00\n"
+"PO-Revision-Date: 2026-12-04T08:37:20+00:00\n"
+"Last-Translator: Remco Tolsma <info@remcotolsma.nl>\n"
+"Language-Team: Pronamic <info@pronamic.nl>\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: pronamic-pay-memberpress\n"
+"X-Generator: Poedit 3.10\n"
+
+#. Plugin Name of the plugin
+#: pronamic-pay-memberpress.php:3
+msgid "Pronamic Pay MemberPress Add-On"
+msgstr "Pronamic Pay MemberPress Add-On"
+
+#. Plugin URI of the plugin
+#: pronamic-pay-memberpress.php:4
+msgid "https://www.pronamic.eu/plugins/pronamic-pay-memberpress/"
+msgstr "https://www.pronamic.nl/plugins/pronamic-pay-memberpress/"
+
+#. Description of the plugin
+#: pronamic-pay-memberpress.php:5
+msgid ""
+"Extend the Pronamic Pay plugin with MemberPress support to receive payments "
+"through a variety of payment providers."
+msgstr ""
+"Breid de Pronamic Pay-plugin uit met MemberPress-ondersteuning om betalingen "
+"te ontvangen via diverse betaalproviders."
+
+#. Author of the plugin
+#: pronamic-pay-memberpress.php:11 src/Gateways/Gateway.php:79
+msgid "Pronamic"
+msgstr "Pronamic"
+
+#. Author URI of the plugin
+#: pronamic-pay-memberpress.php:12
+msgid "https://www.pronamic.eu/"
+msgstr "https://www.pronamic.nl/"
+
+#: src/Admin/AdminSubscriptions.php:56 views/subscription-form.php:55
+msgid "Pronamic Subscription"
+msgstr "Pronamic-abonnement"
+
+#: src/Admin/AdminTransactions.php:79 views/transaction-form.php:55
+msgid "Pronamic Payment"
+msgstr "Pronamic-betaling"
+
+#: src/Extension.php:218
+msgid "Payment failed. Please try again."
+msgstr "Betaling mislukt. Probeer het opnieuw."
+
+#. translators: %s: MemberPress
+#: src/Extension.php:962
+#, php-format
+msgid "%s subscription deleted."
+msgstr "%s-abonnement verwijderd."
+
+#: src/Extension.php:963 src/Extension.php:1069 src/Extension.php:1097
+#: src/Gateways/Gateway.php:599 src/Gateways/Gateway.php:677
+#: src/Gateways/Gateway.php:769
+msgid "MemberPress"
+msgstr "MemberPress"
+
+#. translators: %s: payment source id
+#: src/Extension.php:1082
+#, php-format
+msgid "Transaction %s"
+msgstr "Transactie %s"
+
+#. translators: %s: subscription source
+#: src/Extension.php:1109
+#, php-format
+msgid "Subscription %s"
+msgstr "Abonnement %s"
+
+#: src/Extension.php:1124
+msgid "MemberPress Transaction"
+msgstr "MemberPress-transactie"
+
+#: src/Extension.php:1136
+msgid "MemberPress Subscription"
+msgstr "MemberPress-abonnement"
+
+#. translators: %s: payment method name
+#: src/Gateways/Gateway.php:84
+#, php-format
+msgid "Pronamic - %s"
+msgstr "Pronamic - %s"
+
+#. translators: %s: gateway name, for example "Pronamic - Giropay"
+#: src/Gateways/Gateway.php:114
+#, php-format
+msgid "%s (deprecated)"
+msgstr "%s (verouderd)"
+
+#: src/Gateways/Gateway.php:308
+msgid "This gateway only supports one time payments."
+msgstr "Deze gateway ondersteunt alleen eenmalige betalingen."
+
+#: src/Gateways/Gateway.php:404
+msgid "Unable to process refund because payment does not exist."
+msgstr "Terugbetaling kan niet worden verwerkt omdat de betaling niet bestaat."
+
+#: src/Gateways/Gateway.php:552
+msgid "This subscription has already been paused."
+msgstr "Dit abonnement is al gepauzeerd."
+
+#: src/Gateways/Gateway.php:567
+msgid ""
+"Unable to pause subscription because Pronamic Pay subscription does not "
+"exist."
+msgstr ""
+"Abonnement kan niet worden gepauzeerd omdat het Pronamic Pay-abonnement niet "
+"bestaat."
+
+#: src/Gateways/Gateway.php:586
+msgid "Unable to pause subscription because the automatic payments have ended."
+msgstr ""
+"Abonnement kan niet worden gepauzeerd omdat de automatische betalingen zijn "
+"beëindigd."
+
+#. translators: %s: extension name
+#: src/Gateways/Gateway.php:598
+#, php-format
+msgid "%s subscription on hold."
+msgstr "%s-abonnement gepauzeerd."
+
+#: src/Gateways/Gateway.php:642
+msgid "This subscription has already been resumed."
+msgstr "Dit abonnement is al hervat."
+
+#: src/Gateways/Gateway.php:651
+msgid ""
+"Unable to resume subscription because Pronamic Pay subscription does not "
+"exist."
+msgstr ""
+"Abonnement kan niet worden hervat omdat het Pronamic Pay-abonnement niet "
+"bestaat."
+
+#: src/Gateways/Gateway.php:664
+msgid ""
+"Unable to resume subscription because the automatic payments have ended."
+msgstr ""
+"Abonnement kan niet worden hervat omdat de automatische betalingen zijn "
+"beëindigd."
+
+#. translators: %s: extension name
+#: src/Gateways/Gateway.php:676
+#, php-format
+msgid "%s subscription reactivated."
+msgstr "%s-abonnement opnieuw geactiveerd."
+
+#: src/Gateways/Gateway.php:746
+msgid "This subscription has already been cancelled."
+msgstr "Dit abonnement is al opgezegd."
+
+#. translators: %s: extension name
+#: src/Gateways/Gateway.php:768
+#, php-format
+msgid "%s subscription cancelled."
+msgstr "%s-abonnement opgezegd."
+
+#: src/Gateways/Gateway.php:908
+msgid "For admins only: check payment method settings in MemberPress."
+msgstr ""
+"Alleen voor beheerders: controleer de betaalmethode-instellingen in "
+"MemberPress."
+
+#: src/Gateways/Gateway.php:957
+msgid "Pay"
+msgstr "Betalen"
+
+#: src/Gateways/Gateway.php:963
+msgid ""
+"JavaScript is disabled in your browser. You will not be able to complete "
+"your purchase until you either enable JavaScript in your browser, or switch "
+"to a browser that supports it."
+msgstr ""
+"JavaScript is uitgeschakeld in je browser. Je kunt je aankoop pas afronden "
+"als je JavaScript in je browser inschakelt of overstapt naar een browser die "
+"het ondersteunt."
+
+#: src/Gateways/Gateway.php:1026
+msgid ""
+"For admins only: an error occurred while retrieving fields for the selected "
+"payment method. Please check payment method settings."
+msgstr ""
+"Alleen voor beheerders: er is een fout opgetreden bij het ophalen van de "
+"velden voor de geselecteerde betaalmethode. Controleer de betaalmethode-"
+"instellingen."
+
+#: src/Gateways/Gateway.php:1072
+msgid "Configuration"
+msgstr "Configuratie"
+
+#: src/Gateways/Gateway.php:1103
+msgid "Minimum Amount"
+msgstr "Minimumbedrag"
+
+#: src/Gateways/Gateway.php:1111
+msgid "Description"
+msgstr "Omschrijving"
+
+#: src/Gateways/Gateway.php:1149
+msgid "Minimum Amount must be a valid number."
+msgstr "Minimumbedrag moet een geldig getal zijn."
+
+#: src/Gateways/Gateway.php:1153
+msgid "Minimum Amount must be greater than or equal to zero."
+msgstr "Minimumbedrag moet groter dan of gelijk aan nul zijn."
+
+#: src/Gateways/Gateway.php:1226
+msgid "The payment method for this subscription can not be updated manually."
+msgstr ""
+"De betaalmethode voor dit abonnement kan niet handmatig worden bijgewerkt."
+
+#. translators: %s: mandate selection URL anchor
+#: src/Gateways/Gateway.php:1242
+#, php-format
+msgid ""
+"To update the payment method for this subscription, please visit the %s page."
+msgstr ""
+"Ga naar de pagina %s om de betaalmethode voor dit abonnement bij te werken."
+
+#: src/Gateways/Gateway.php:1246 src/Gateways/Gateway.php:1247
+msgid "payment method update"
+msgstr "betaalmethode bijwerken"
+
+#: src/Gateways/Gateway.php:1255
+msgid "Update payment method"
+msgstr "Betaalmethode bijwerken"
+
+#: src/Gateways/Gateway.php:1363
+msgid "Minimum amount adjustment"
+msgstr "Aanpassing minimumbedrag"
+
+#. translators: %s: payment data title
+#: src/Pronamic.php:53
+#, php-format
+msgid "Payment for %s"
+msgstr "Betaling voor %s"
+
+#. translators: %s: order id
+#: src/Pronamic.php:56
+#, php-format
+msgid "MemberPress transaction %s"
+msgstr "MemberPress-transactie %s"
+
+#: views/subscription-form.php:67 views/transaction-form.php:67
+msgid "Unknown status"
+msgstr "Onbekende status"
+
+#: views/subscription-form.php:84
+msgid "No payment scheduled"
+msgstr "Geen betaling gepland"
+
+#. translators: %s: formatted next payment date
+#: views/subscription-form.php:94
+#, php-format
+msgid "Next payment at %s"
+msgstr "Volgende betaling op %s"
+
+#: views/subscription-form.php:95
+msgid "D j M Y"
+msgstr "D j M Y"

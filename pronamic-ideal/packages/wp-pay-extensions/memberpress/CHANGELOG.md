@@ -6,6 +6,62 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 
 ## [Unreleased][unreleased]
 
+## [5.0.0] - 2026-12-04
+
+### Changed
+
+- Changed text domain from `pronamic_ideal` to `pronamic-pay-memberpress`.
+- Requires PHP 8.3 or higher.
+- Modernized code with Rector to PHP 8.3.
+- Requires WordPress 6.8 or higher. Removed dead code from the gateway, the unused `email` and `sandbox` gateway settings and the unused `Extension::SLUG` constant, and updated the repository URLs in `composer.json` and `package.json` ([#103](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/103)).
+- Marked the gateways for Bitcoin, Direct Debit via SOFORT, Giropay and SOFORT Banking as deprecated in their name, such as "Pronamic - Giropay (deprecated)" in the list of gateways in the MemberPress settings, as payment providers no longer offer these payment methods. The gateways stay for existing installations ([#115](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/115)).
+- Requires MemberPress 1.14.4 or higher: the gateway relies on the amount of the first payment that MemberPress stores on the transaction at checkout ([#100](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/100)).
+
+### Fixed
+
+- Fixed the upgrade and downgrade logic of MemberPress running for every renewal payment, it now only runs for the first payment. A renewal payment no longer cancels another subscription of the member in the same group ([#55](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/55)).
+- Fixed the upgrade or downgrade notice being sent twice for the first payment of a subscription.
+- Fixed the "automatic payments stopped" email being sent when MemberPress cancels the old subscription of an upgrade or downgrade silently.
+- Fixed the MemberPress integration being registered twice when Pronamic Pay also bundles it, which ran every action twice and sent emails such as the failed transaction email twice ([#57](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/57)).
+- Fixed a renewal paid on the renewal page of Pronamic Pay being handled as a signup. A follow-up payment is now recognized by its MemberPress transaction, not by the `mollie_sequence_type` meta of a direct debit ([#59](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/59)).
+- Fixed `limit_reached_actions()` running for every cancellation and the transactions of a subscription without payments being expired on cancellation, the gateway now follows the `expire` flag of MemberPress as its own gateways do ([#61](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/61)).
+- Fixed the limit of payment cycles of a membership not being applied: MemberPress now cancels the subscription, without notices, once the limit is reached ([#63](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/63)).
+- Fixed the refunded transaction email being sent twice for a refund in the MemberPress admin, and the refund date of the transaction not being set ([#65](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/65)).
+- Fixed the payment form of the two-step checkout without the MemberPress checkout token, MemberPress redirected visitors who are not logged in back to the membership page ([#67](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/67)).
+- Fixed the redirect after a cancelled, expired or failed first payment, it now shows the error on the membership page instead of using the `payment_form` action that MemberPress no longer has ([#69](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/69)).
+- Fixed the failed transaction emails being sent when a member cancels the first payment or lets it expire ([#70](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/70)).
+- Fixed the next payment date of a subscription being reset to its start date when the MemberPress subscription is saved after the last period. A subscription with a limit of 1 payment cycle was charged twice ([#79](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/79)).
+- Fixed a failed direct debit expiring the transaction of a later renewal that was already paid, which ended the membership. A cancelled or expired renewal, such as one cancelled at the bank on the renewal page, no longer ends the paid period either ([#25](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/25)).
+- Fixed members choosing a payment method without an active MemberPress gateway on the page to update their payment method, which left the old gateway on the MemberPress subscription. The page now only offers the payment methods of the active MemberPress gateways ([#19](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/19)).
+- Fixed the MemberPress subscription getting the generic or iDEAL gateway after a change of the payment method to direct debit via iDEAL or credit card on the mandate page. The gateway now follows the payment method that the member chose, not the method that Mollie reports for the payment ([#84](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/84)).
+- Fixed the checkout sending the member to the thank-you page without a payment when the Pronamic Pay gateway configuration of the MemberPress payment method does not exist. The checkout now shows an error ([#87](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/87)).
+- Fixed pausing, resuming, cancelling or deleting a MemberPress subscription changing the Pronamic Pay subscription of another extension with the same source ID, such as a WooCommerce subscription. The Pronamic Pay subscription is now looked up by the `memberpress_subscription` source and the source ID ([#88](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/88)).
+- Fixed a change of the billing period of a membership, such as from monthly to yearly, changing the payment interval of existing subscriptions when the MemberPress subscription is saved. The interval now follows the period of the MemberPress subscription ([#89](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/89)).
+- Fixed MemberPress reporting success when a subscription was not paused, resumed or cancelled. The gateway now throws an exception, as the gateways of MemberPress do, when the subscription is already paused, active or cancelled, and when a subscription to pause or resume has no Pronamic Pay subscription. Cancelling a MemberPress subscription without a Pronamic Pay subscription now cancels the MemberPress subscription ([#90](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/90)).
+- Fixed the MemberPress subscription staying enabled when the Pronamic Pay subscription is cancelled, such as by the member on the cancel page of Pronamic Pay or by an administrator. The MemberPress subscription is now cancelled as well, with the cancellation notices of MemberPress ([#91](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/91)).
+- Fixed the limit reached actions of MemberPress, with the `mepr_limit_payment_cycles_reached` action, running a second time when the Pronamic Pay subscription completes after the last payment cycle. They now run once, when MemberPress cancels the subscription at the limit of payment cycles ([#92](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/92)).
+- Fixed the "Update" link on the account page being shown for a subscription without a Pronamic Pay subscription, where the page could only tell that the payment method can not be updated. The link is now hidden, as MemberPress allows a gateway to do ([#102](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/102)).
+- Fixed the generic "Pronamic" gateway, without a fixed payment method, not having the subscription capabilities of MemberPress, so members could not pause and resume a subscription that was started with it. The gateway now has these capabilities when the Pronamic Pay gateway supports recurring payments ([#94](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/94)).
+- Fixed a PHP error in the gateway of the payment provider ending the checkout with a fatal error when the payment is started. The checkout now shows an error, as it does for an exception ([#103](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/103)).
+- Fixed MemberPress seeing every Pronamic Pay gateway as live. `is_test_mode()` now follows the mode of the Pronamic Pay gateway configuration, for example for the `livemode` value in the usage data of MemberPress ([#101](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/101)).
+- Fixed a refund in the MemberPress admin going to the newest payment of the transaction, also when that payment was not paid, and for the total amount, also when the payment was already partly refunded. The refund now goes to the paid payment, for the amount that is not refunded yet ([#114](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/114)).
+- Fixed a payment method without support for recurring payments, such as Klarna, in3 or bank transfer, being offered for a recurring membership, which left a subscription that can never be collected automatically. The payment method is now left out of the payment methods of a recurring membership, and a payment for a recurring membership fails for such a payment method ([#93](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/93)).
+- Fixed the amount of the first payment of a subscription with a paid trial depending on the invoice of MemberPress being rendered when the payment starts. The gateway now keeps the amount, the tax and the total that MemberPress stores on the first transaction at checkout. A trial of 0 days, which a coupon with a trial override can create, is handled as no trial, as the checkout of MemberPress does ([#100](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/100)).
+- Fixed MemberPress reporting success when a member pauses or resumes a subscription whose Pronamic Pay subscription is cancelled or completed, which left a paused or enabled MemberPress subscription without payments to follow. The gateway now throws an exception and leaves the MemberPress subscription as it is, as the gateways of MemberPress do when the payment provider can not pause or resume the subscription ([#108](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/108)).
+- Fixed a refunded transaction changing to failed, with the failed transaction emails for a failed payment, when another payment of the transaction that was never paid fails, is cancelled or expires. The transaction now stays refunded ([#121](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/121)).
+
+### Added
+
+- Added pausing and resuming subscriptions for members, when MemberPress allows it. A subscription resumed after its paid period is paid right away, as the Stripe gateway of MemberPress does, and a limit of payment cycles still counts every payment ([#11](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/11)).
+- Added the admin email for a new subscription, as the gateways of MemberPress send it ([#72](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/72)).
+- Added the currency of the MemberPress transaction and subscription to the Pronamic payment and subscription, with the currency of the site as default ([#73](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/73)).
+- Added the subscription ID to the thank-you page URL, as the checkout of MemberPress does ([#74](https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/74)).
+- Added the Dutch translation.
+
+Full set of changes: [`4.11.2...5.0.0`][5.0.0]
+
+[5.0.0]: https://github.com/pronamic/wp-pronamic-pay-memberpress/compare/v4.11.2...v5.0.0
+
 ## [4.11.2] - 2026-11-02
 
 ### Composer

@@ -17,8 +17,7 @@ use MeprOptions;
 /**
  * WordPress pay MemberPress
  *
- * @version 3.1.0
- * @since   1.0.0
+ * @since 1.0.0
  */
 class MemberPress {
 	/**
@@ -92,9 +91,18 @@ class MemberPress {
 	/**
 	 * Get currency.
 	 *
+	 * MemberPress stores the currency of a transaction and a subscription,
+	 * with the currency of the site as default.
+	 *
+	 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/models/MeprTransaction.php#L232-L253
+	 * @param MeprTransaction|MeprSubscription|null $item MemberPress transaction or subscription.
 	 * @return string
 	 */
-	public static function get_currency() {
+	public static function get_currency( $item = null ) {
+		if ( null !== $item && '' !== (string) $item->currency ) {
+			return \strtoupper( (string) $item->currency );
+		}
+
 		$mepr_options = MeprOptions::fetch();
 
 		// @link https://gitlab.com/pronamic/memberpress/blob/1.2.4/app/models/MeprOptions.php#L136-137

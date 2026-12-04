@@ -107,7 +107,7 @@ class Pronamic {
 		$payment->set_total_amount(
 			new TaxedMoney(
 				$memberpress_transaction->total,
-				MemberPress::get_currency(),
+				MemberPress::get_currency( $memberpress_transaction ),
 				$memberpress_transaction->tax_amount,
 				$memberpress_transaction->tax_rate
 			)
@@ -204,8 +204,6 @@ class Pronamic {
 	public static function update_subscription_phases( Subscription $subscription, MeprSubscription $memberpress_subscription ) {
 		$start_date = new \DateTimeImmutable( $memberpress_subscription->created_at );
 
-		$memberpress_product = $memberpress_subscription->product();
-
 		$subscription->set_phases( [] );
 
 		// Trial phase.
@@ -224,7 +222,7 @@ class Pronamic {
 				new SubscriptionInterval( 'P' . $memberpress_subscription->trial_days . 'D' ),
 				new TaxedMoney(
 					$trial_total->get_value(),
-					MemberPress::get_currency(),
+					MemberPress::get_currency( $memberpress_subscription ),
 					$memberpress_subscription->trial_tax_amount,
 					$memberpress_subscription->tax_rate
 				)
@@ -242,24 +240,49 @@ class Pronamic {
 			}
 		}
 
-		// Total periods.
-		$total_periods = null;
+		/**
+		 * Regular phase.
+		 *
+		 * MemberPress stores the period on the subscription, a later change
+		 * of the membership does not change the terms of the subscription.
+		 *
+		 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/models/MeprSubscription.php#L95-L96
+		 */
+		$interval = new SubscriptionInterval( 'P' . $memberpress_subscription->period . Core_Util::to_period( $memberpress_subscription->period_type ) );
 
-		$limit_cycles_number = (int) $memberpress_subscription->limit_cycles_num;
-
-		if ( $memberpress_subscription->limit_cycles && $limit_cycles_number > 0 ) {
-			$total_periods = $limit_cycles_number;
-		}
-
-		// Regular phase.
 		$regular_phase = new SubscriptionPhase(
 			$subscription,
 			$start_date,
-			new SubscriptionInterval( 'P' . $memberpress_product->period . Core_Util::to_period( $memberpress_product->period_type ) ),
-			new Money( $memberpress_subscription->total, MemberPress::get_currency() )
+			$interval,
+			new Money( $memberpress_subscription->total, MemberPress::get_currency( $memberpress_subscription ) )
 		);
 
-		$regular_phase->set_total_periods( $total_periods );
+		/**
+		 * Limited payment cycles.
+		 *
+		 * MemberPress counts the completed payments of the subscription to
+		 * reach the limit, a paid trial does not count unless it is prorated.
+		 * The remaining payments follow the next payment date, so a pause of
+		 * the subscription does not end it before the limit is reached.
+		 *
+		 * @link https://github.com/pronamic/memberpress/blob/v1.14.4/app/models/MeprSubscription.php#L1483-L1497
+		 * @link https://github.com/pronamic/wp-pronamic-pay-memberpress/issues/11
+		 */
+		$limit_cycles_number = (int) $memberpress_subscription->limit_cycles_num;
+
+		if ( $memberpress_subscription->limit_cycles && $limit_cycles_number > 0 ) {
+			$trial_offset = ( $memberpress_subscription->trial && $memberpress_subscription->trial_amount > 0.00 && ! $memberpress_subscription->prorated_trial ) ? 1 : 0;
+
+			$paid_cycles = \max( 0, (int) $memberpress_subscription->txn_count - $trial_offset );
+
+			$remaining_cycles = \max( 0, $limit_cycles_number - $paid_cycles );
+
+			$date = \max( $start_date, $subscription->get_next_payment_date() ?? $start_date );
+
+			$end_date = ( 0 === $remaining_cycles ) ? $date : $date->add( $interval->multiply( $remaining_cycles ) );
+
+			$regular_phase->set_end_date( $end_date );
+		}
 
 		$subscription->add_phase( $regular_phase );
 	}
