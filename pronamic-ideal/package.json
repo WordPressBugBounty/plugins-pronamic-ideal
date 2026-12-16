@@ -1,6 +1,6 @@
 {
 	"name": "pronamic-pay",
-	"version": "11.7.0",
+	"version": "11.8.0",
 	"description": "The Pronamic Pay plugin adds payment methods like iDEAL, Bancontact, credit card and more to your WordPress site for a variety of payment providers.",
 	"author": {
 		"name": "Pronamic",
@@ -37,7 +37,7 @@
 		"@playwright/test": "^1.65.1",
 		"@wordpress/e2e-test-utils-playwright": "^3.3.0",
 		"@wordpress/env": "^12.1.0",
-		"@wordpress/scripts": "^37.1.0"
+		"@wordpress/scripts": "^37.3.0"
 	},
 	"private": true,
 	"prettier": "@wordpress/prettier-config",

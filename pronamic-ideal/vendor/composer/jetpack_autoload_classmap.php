@@ -2291,27 +2291,27 @@ return array(
 		'path'    => $baseDir . '/packages/wp-pay-extensions/memberpress/src/Upgrade310.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\NinjaForms\\Extension' => array(
-		'version' => '3.3.5.0',
+		'version' => '3.4.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/ninjaforms/src/Extension.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\NinjaForms\\IssuersField' => array(
-		'version' => '3.3.5.0',
+		'version' => '3.4.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/ninjaforms/src/IssuersField.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\NinjaForms\\NinjaFormsDependency' => array(
-		'version' => '3.3.5.0',
+		'version' => '3.4.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/ninjaforms/src/NinjaFormsDependency.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\NinjaForms\\NinjaFormsHelper' => array(
-		'version' => '3.3.5.0',
+		'version' => '3.4.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/ninjaforms/src/NinjaFormsHelper.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\NinjaForms\\PaymentGateway' => array(
-		'version' => '3.3.5.0',
+		'version' => '3.4.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/ninjaforms/src/PaymentGateway.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\NinjaForms\\PaymentMethodsField' => array(
-		'version' => '3.3.5.0',
+		'version' => '3.4.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/ninjaforms/src/PaymentMethodsField.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\RestrictContent\\Extension' => array(

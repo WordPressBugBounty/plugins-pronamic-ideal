@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit2b700468d8a3b8464c40fc7069d5614f
+class ComposerStaticInit508dc12ebdbf11fab9d150482e6f7427
 {
     public static $files = array (
         '509f66d930a3f0b7d9b65b22aa319565' => __DIR__ . '/../..' . '/packages/wp-pay/core/includes/functions.php',
@@ -1620,9 +1620,9 @@ class ComposerStaticInit2b700468d8a3b8464c40fc7069d5614f
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit2b700468d8a3b8464c40fc7069d5614f::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit2b700468d8a3b8464c40fc7069d5614f::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit2b700468d8a3b8464c40fc7069d5614f::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit508dc12ebdbf11fab9d150482e6f7427::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit508dc12ebdbf11fab9d150482e6f7427::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit508dc12ebdbf11fab9d150482e6f7427::$classMap;
 
         }, null, ClassLoader::class);
     }
