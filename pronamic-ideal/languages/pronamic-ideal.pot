@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Pronamic Pay 11.8.0\n"
+"Project-Id-Version: Pronamic Pay 11.8.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pronamic-ideal\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T13:54:56+00:00\n"
+"POT-Creation-Date: 2026-12-23T13:33:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: pronamic-ideal\n"
@@ -25,7 +25,7 @@ msgstr ""
 #: packages/wp-pay-extensions/ninjaforms/src/Extension.php:128
 #: packages/wp-pay-extensions/ninjaforms/src/PaymentGateway.php:52
 #: packages/wp-pay-extensions/woocommerce/src/Extension.php:1260
-#: packages/wp-pay-extensions/woocommerce/src/WooCommerceSubscriptionsController.php:256
+#: packages/wp-pay-extensions/woocommerce/src/WooCommerceSubscriptionsController.php:377
 #: packages/wp-pay-gateways/adyen/src/Integration.php:570
 #: packages/wp-pay-gateways/adyen/src/Integration.php:683
 #: packages/wp-pay/core/src/Admin/AdminHealth.php:86
@@ -4212,8 +4212,8 @@ msgstr ""
 #. translators: %s: subscription source
 #. translators: %s: order number
 #: packages/wp-pay-extensions/memberpress/src/Extension.php:1109
-#: packages/wp-pay-extensions/woocommerce/src/WooCommerceSubscriptionsController.php:96
-#: packages/wp-pay-extensions/woocommerce/src/WooCommerceSubscriptionsController.php:112
+#: packages/wp-pay-extensions/woocommerce/src/WooCommerceSubscriptionsController.php:98
+#: packages/wp-pay-extensions/woocommerce/src/WooCommerceSubscriptionsController.php:114
 #, php-format
 msgid "Subscription %s"
 msgstr ""
@@ -4603,7 +4603,7 @@ msgstr ""
 
 #: packages/wp-pay-extensions/woocommerce/src/Extension.php:795
 #: packages/wp-pay-extensions/woocommerce/src/Extension.php:1166
-#: packages/wp-pay-extensions/woocommerce/src/WooCommerceSubscriptionsController.php:121
+#: packages/wp-pay-extensions/woocommerce/src/WooCommerceSubscriptionsController.php:123
 msgid "WooCommerce"
 msgstr ""
 
@@ -4872,8 +4872,24 @@ msgstr ""
 msgid "Linked WooCommerce subscription with ID `%s` to this subscription during WooCommerce integration update (version 4.2.0)."
 msgstr ""
 
-#: packages/wp-pay-extensions/woocommerce/src/WooCommerceSubscriptionsController.php:135
+#: packages/wp-pay-extensions/woocommerce/src/WooCommerceSubscriptionsController.php:137
 msgid "WooCommerce Subscription"
+msgstr ""
+
+#. translators: 1: payment URL, 2: payment ID, 3: charged back amount
+#: packages/wp-pay-extensions/woocommerce/src/WooCommerceSubscriptionsController.php:301
+#, php-format
+msgid "<a href=\"%1$s\">Payment #%2$s</a> has been charged back for an amount of %3$s."
+msgstr ""
+
+#. translators: %s: failure reason
+#: packages/wp-pay-extensions/woocommerce/src/WooCommerceSubscriptionsController.php:312
+#, php-format
+msgid "Reason: %s."
+msgstr ""
+
+#: packages/wp-pay-extensions/woocommerce/src/WooCommerceSubscriptionsController.php:326
+msgid "The order status has not been changed automatically, please check this order and the subscription."
 msgstr ""
 
 #: packages/wp-pay-extensions/woocommerce/views/admin-meta-box-woocommerce-order.php:24

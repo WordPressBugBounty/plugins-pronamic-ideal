@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Pronamic Pay WooCommerce Add-On 4.17.0\n"
+"Project-Id-Version: Pronamic Pay WooCommerce Add-On 4.17.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pronamic-pay-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -396,4 +396,20 @@ msgstr ""
 
 #: views/admin-meta-box-woocommerce-subscription.php:32
 msgid "Subscription ID"
+msgstr ""
+
+#. translators: 1: payment URL, 2: payment ID, 3: charged back amount
+#: src/WooCommerceSubscriptionsController.php:301
+#, php-format
+msgid "<a href=\"%1$s\">Payment #%2$s</a> has been charged back for an amount of %3$s."
+msgstr ""
+
+#. translators: %s: failure reason
+#: src/WooCommerceSubscriptionsController.php:312
+#, php-format
+msgid "Reason: %s."
+msgstr ""
+
+#: src/WooCommerceSubscriptionsController.php:326
+msgid "The order status has not been changed automatically, please check this order and the subscription."
 msgstr ""
