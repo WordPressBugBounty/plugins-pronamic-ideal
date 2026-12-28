@@ -29,6 +29,8 @@ use Pronamic\WordPress\Pay\Plugin;
  * @property array      $choices             https://github.com/wp-premium/gravityforms/search?q=%22%24this-%3Echoices%22
  */
 class PaymentMethodsField extends GF_Field_Select {
+	use IconChoicesTrait;
+
 	/**
 	 * Type
 	 *
@@ -82,8 +84,12 @@ class PaymentMethodsField extends GF_Field_Select {
 			add_filter( 'gform_pre_render', [ self::class, 'form_pre_render' ], 10, 3 );
 		}
 
-		// Admin.
-		if ( is_admin() ) {
+		/*
+		 * Admin, except for form submissions that Gravity Forms processes in the
+		 * admin context, for example through `admin-ajax.php`.
+		 */
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		if ( is_admin() && ! isset( $_POST['gform_submit'] ) ) {
 			$this->inputType = 'checkbox';
 
 			/*
@@ -106,7 +112,14 @@ class PaymentMethodsField extends GF_Field_Select {
 		// Choices.
 		$this->enableChoiceValue = true;
 
-		if ( isset( $this->formId ) ) {
+		/*
+		 * The instance registered as field type is constructed without properties on
+		 * `plugins_loaded`, it has no choices of its own. Loading the feeds at that
+		 * moment would load translations before `init`.
+		 *
+		 * @link https://github.com/pronamic/wp-pronamic-pay-gravityforms/issues/76
+		 */
+		if ( [] !== $properties && isset( $this->formId ) ) {
 			$this->set_choices( $this->formId );
 		}
 
@@ -116,10 +129,6 @@ class PaymentMethodsField extends GF_Field_Select {
 		// Add display mode CSS classes.
 		if ( ! str_contains( $this->cssClass, 'pronamic_pay_display_icons' ) && str_starts_with( $this->pronamicPayDisplayMode, 'icons' ) ) {
 			$this->cssClass .= ' pronamic_pay_display_icons';
-		}
-
-		if ( ! str_contains( $this->cssClass, 'gf_list_' ) && in_array( $this->pronamicPayDisplayMode, [ 'icons-64', 'icons-125' ], true ) ) {
-			$this->cssClass .= ' gf_list_2col';
 		}
 	}
 
@@ -325,247 +334,17 @@ class PaymentMethodsField extends GF_Field_Select {
 		// Input.
 		$input = parent::get_field_input( $form, $value, $entry );
 
-		$field_css_id = sprintf( '#field_%1$s_%2$s', $this->formId, $this->id );
+		if ( $this->is_icons_display_mode() ) {
+			// Without a value or placeholder the first choice is selected, just like in a select element.
+			$selected = null;
 
-		if ( ! is_admin() && str_starts_with( $this->pronamicPayDisplayMode, 'icons' ) ) {
-			ob_start();
-
-			?>
-
-			<div class="ginput_container ginput_container_radio gfield_trigger_change">
-				<ul class="gfield_radio input_<?php echo esc_attr( $this->formId ); ?>_<?php echo esc_attr( $this->id ); ?>">
-					<?php
-
-					// Icon filename replacements.
-					$replacements = [
-						'_' => '-',
-						' ' => '-',
-					];
-
-					// Icon file and size.
-					$dimensions = match ( $this->pronamicPayDisplayMode ) {
-						'icons-24' => [ 24, 24 ],
-						'icons-64' => [ 64, 64 ],
-						default => [ 125, 60 ],
-					};
-
-					// Loop payment methods.
-			foreach ( $this->choices as $choice ) {
-				// Icon file name.
-				$payment_method = $choice['value'];
-
-				// Radio input.
-				$label_content = \sprintf( '<span>%s</span>', esc_html( $choice['text'] ) );
-
-				if ( \array_key_exists( $payment_method, PaymentMethods::get_payment_methods() ) ) {
-					$icon_url = PaymentMethods::get_icon_url( $payment_method );
-
-					if ( null !== $icon_url ) {
-						$label_content = \sprintf(
-							'<img src="%2$s" alt="%1$s" /><span>%1$s</span>',
-							\esc_html( $choice['text'] ),
-							\esc_url( $icon_url )
-						);
-					}
-				}
-
-				\printf(
-					'<li class="gchoice_%1$s_%2$s_%3$s"><input type="radio" id="choice_%1$s_%2$s_%3$s" name="input_%2$s" value="%3$s" %5$s/> <label for="choice_%1$s_%2$s_%3$s">%4$s</label></li>',
-					\esc_attr( $this->formId ),
-					\esc_attr( $this->id ),
-					\esc_attr( $choice['value'] ),
-					\wp_kses_post( $label_content ),
-					\checked( $choice['value'], $value, false )
-				);
+			if ( \is_scalar( $value ) && '' !== (string) $value ) {
+				$selected = (string) $value;
+			} elseif ( null !== $index && '' === (string) $this->placeholder ) {
+				$selected = (string) $display_choices[ $index ]['value'];
 			}
 
-			?>
-				</ul>
-			</div>
-
-			<style>
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li {
-					display: inline-block;
-					width: 50%;
-
-					margin: 0;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li img {
-					display: block;
-
-					width: <?php echo esc_html( 'icons-125' === $this->pronamicPayDisplayMode ? $dimensions[0] . 'px' : 'auto' ); ?>;
-					height: <?php echo esc_html( $dimensions[1] ); ?>px;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li label {
-					display: inline-block;
-					max-width: 100%;
-					width: 100%;
-
-					margin: 0;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li input[type="radio"] {
-					display: none;
-				}
-
-				<?php
-
-				switch ( $this->pronamicPayDisplayMode ) {
-					case 'icons-24':
-						?>
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li label {
-					margin: 0;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li label {
-					width: auto;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li label span {
-					display: inline-block;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li img {
-					display: inline;
-					vertical-align: middle;
-
-					margin-right: 10px;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li input[type="radio"] {
-					display: inline-block;
-
-					margin-top: 0;
-				}
-
-						<?php
-
-						break;
-					case 'icons-64':
-						?>
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio {
-					width: <?php echo esc_html( 128 * 2 ); ?>px;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li {
-					text-align: center;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li label {
-					margin: 0;
-
-					padding-bottom: 10px;
-
-					color: #bbb;
-					font-weight: normal;
-
-					border-radius: 4px;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li:hover label {
-					background: #efefef;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li img {
-					margin: 10px auto;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li span {
-					display: table-cell;
-					width: 127px;
-					height: 105px;
-
-					padding: 2px;
-
-					text-align: center;
-					vertical-align: bottom;
-
-					white-space: normal;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li img + span {
-					display: block;
-					height: auto;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li input[type="radio"]:checked ~ label {
-					font-weight: bold;
-					color: #555;
-
-					background: #efefef;
-				}
-
-						<?php
-
-						break;
-					case 'icons-125':
-						?>
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio {
-					width: <?php echo esc_html( ( 125 * 2 ) + 25 ); ?>px;
-
-					font-size: 16px;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li {
-					float: left;
-					width: auto;
-
-					margin: 0 4px 4px 0;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li label {
-					display: block;
-
-					height: 68px;
-
-					padding: 3px;
-
-					border: 1px solid #bbb;
-					border-radius: 4px;
-
-					background: #fff;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li:hover label {
-					background: #efefef;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li input[type="radio"]:checked ~ label {
-					padding: 2px;
-
-					border-width: 2px;
-					border-color: #555;
-
-					background: #efefef;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li label span {
-					display: table-cell;
-					width: 125px;
-					height: 60px;
-
-					text-align: center;
-					vertical-align: middle;
-
-					white-space: normal;
-				}
-
-				.gform_wrapper <?php echo esc_html( $field_css_id ); ?> .gfield_radio li label img + span {
-					display: none;
-				}
-
-						<?php
-				}
-				?>
-
-			</style>
-
-			<?php
-
-			$input = ob_get_clean();
+			$input = $this->render_icon_choices( $form, $this->choices, $selected, $this->get_choice_icon_url( ... ) );
 		}
 
 		// Reset choices.
@@ -586,6 +365,20 @@ class PaymentMethodsField extends GF_Field_Select {
 		}
 
 		return $input;
+	}
+
+	/**
+	 * Get choice icon URL.
+	 *
+	 * @param array $choice Choice.
+	 * @return string|null
+	 */
+	private function get_choice_icon_url( $choice ) {
+		if ( ! \array_key_exists( $choice['value'], PaymentMethods::get_payment_methods() ) ) {
+			return null;
+		}
+
+		return PaymentMethods::get_icon_url( $choice['value'] );
 	}
 
 	/**

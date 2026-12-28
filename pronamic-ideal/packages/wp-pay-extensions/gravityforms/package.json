@@ -1,6 +1,6 @@
 {
 	"name": "gravityforms",
-	"version": "4.14.0",
+	"version": "4.15.0",
 	"description": "Gravity Forms driver for the WordPress payment processing library.",
 	"author": {
 		"name": "Pronamic",
@@ -32,13 +32,13 @@
 		"url": "https://github.com/wp-pay-extensions/gravityforms/issues"
 	},
 	"devDependencies": {
-		"@wordpress/env": "^12.1.0",
-		"@wordpress/scripts": "^37.1.0",
+		"@wordpress/env": "^12.2.0",
+		"@wordpress/scripts": "^37.2.0",
 		"npm-run-all": "^4.1.5"
 	},
 	"scripts": {
-		"build": "wp-scripts build assets/src/admin.js --output-path=assets/dist",
-		"start-assets": "wp-scripts start assets/src/admin.js --output-path=assets/dist",
+		"build": "wp-scripts build assets/src/admin.js assets/src/payment-fields.scss --output-path=assets/dist",
+		"start-assets": "wp-scripts start assets/src/admin.js assets/src/payment-fields.scss --output-path=assets/dist",
 		"build-image": "npm-run-all build-image-*",
 		"build-image-svg-default": "svgo images/src/wp-pay.svg -o images/dist/wp-pay.svgo-min.svg",
 		"lint": "npm-run-all --parallel lint-*",

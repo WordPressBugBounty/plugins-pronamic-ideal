@@ -529,6 +529,7 @@ return array(
     'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\Fields' => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/Fields.php',
     'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\GravityForms' => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/GravityForms.php',
     'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\GravityFormsDependency' => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/GravityFormsDependency.php',
+    'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\IconChoicesTrait' => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/IconChoicesTrait.php',
     'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\IssuersField' => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/IssuersField.php',
     'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\LeadProperties' => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/LeadProperties.php',
     'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\Links' => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/Links.php',

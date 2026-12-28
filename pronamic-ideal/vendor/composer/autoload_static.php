@@ -775,6 +775,7 @@ class ComposerStaticInit508dc12ebdbf11fab9d150482e6f7427
         'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\Fields' => __DIR__ . '/../..' . '/packages/wp-pay-extensions/gravityforms/src/Fields.php',
         'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\GravityForms' => __DIR__ . '/../..' . '/packages/wp-pay-extensions/gravityforms/src/GravityForms.php',
         'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\GravityFormsDependency' => __DIR__ . '/../..' . '/packages/wp-pay-extensions/gravityforms/src/GravityFormsDependency.php',
+        'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\IconChoicesTrait' => __DIR__ . '/../..' . '/packages/wp-pay-extensions/gravityforms/src/IconChoicesTrait.php',
         'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\IssuersField' => __DIR__ . '/../..' . '/packages/wp-pay-extensions/gravityforms/src/IssuersField.php',
         'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\LeadProperties' => __DIR__ . '/../..' . '/packages/wp-pay-extensions/gravityforms/src/LeadProperties.php',
         'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\Links' => __DIR__ . '/../..' . '/packages/wp-pay-extensions/gravityforms/src/Links.php',

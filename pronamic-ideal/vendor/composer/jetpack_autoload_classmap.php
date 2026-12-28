@@ -1135,63 +1135,63 @@ return array(
 		'path'    => $vendorDir . '/pronamic/ideal-issuers/src/IDealIssuers.php'
 	),
 	'Pronamic\\PronamicForms\\BlockEditorController' => array(
-		'version' => '2.1.2.0',
+		'version' => '2.1.4.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-pronamic-forms/psr-4/BlockEditorController.php'
 	),
 	'Pronamic\\PronamicForms\\BlockPatternCategoriesController' => array(
-		'version' => '2.1.2.0',
+		'version' => '2.1.4.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-pronamic-forms/psr-4/BlockPatternCategoriesController.php'
 	),
 	'Pronamic\\PronamicForms\\BlockPatternsController' => array(
-		'version' => '2.1.2.0',
+		'version' => '2.1.4.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-pronamic-forms/psr-4/BlockPatternsController.php'
 	),
 	'Pronamic\\PronamicForms\\BlockTypesController' => array(
-		'version' => '2.1.2.0',
+		'version' => '2.1.4.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-pronamic-forms/psr-4/BlockTypesController.php'
 	),
 	'Pronamic\\PronamicForms\\BlockUpdater' => array(
-		'version' => '2.1.2.0',
+		'version' => '2.1.4.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-pronamic-forms/psr-4/BlockUpdater.php'
 	),
 	'Pronamic\\PronamicForms\\BlockUpdaterCheckField' => array(
-		'version' => '2.1.2.0',
+		'version' => '2.1.4.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-pronamic-forms/psr-4/BlockUpdaterCheckField.php'
 	),
 	'Pronamic\\PronamicForms\\BlockUpdaterFormField' => array(
-		'version' => '2.1.2.0',
+		'version' => '2.1.4.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-pronamic-forms/psr-4/BlockUpdaterFormField.php'
 	),
 	'Pronamic\\PronamicForms\\FormSubmissionProcessor' => array(
-		'version' => '2.1.2.0',
+		'version' => '2.1.4.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-pronamic-forms/psr-4/FormSubmissionProcessor.php'
 	),
 	'Pronamic\\PronamicForms\\PayController' => array(
-		'version' => '2.1.2.0',
+		'version' => '2.1.4.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-pronamic-forms/psr-4/PayController.php'
 	),
 	'Pronamic\\PronamicForms\\PaymentMethodBlocksController' => array(
-		'version' => '2.1.2.0',
+		'version' => '2.1.4.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-pronamic-forms/psr-4/PaymentMethodBlocksController.php'
 	),
 	'Pronamic\\PronamicForms\\Plugin' => array(
-		'version' => '2.1.2.0',
+		'version' => '2.1.4.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-pronamic-forms/psr-4/Plugin.php'
 	),
 	'Pronamic\\PronamicForms\\PostTypesController' => array(
-		'version' => '2.1.2.0',
+		'version' => '2.1.4.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-pronamic-forms/psr-4/PostTypesController.php'
 	),
 	'Pronamic\\PronamicForms\\RenderFormBlockController' => array(
-		'version' => '2.1.2.0',
+		'version' => '2.1.4.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-pronamic-forms/psr-4/RenderFormBlockController.php'
 	),
 	'Pronamic\\PronamicForms\\RenderFormBlockUpdater' => array(
-		'version' => '2.1.2.0',
+		'version' => '2.1.4.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-pronamic-forms/psr-4/RenderFormBlockUpdater.php'
 	),
 	'Pronamic\\PronamicForms\\SubmissionsRestController' => array(
-		'version' => '2.1.2.0',
+		'version' => '2.1.4.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-pronamic-forms/psr-4/SubmissionsRestController.php'
 	),
 	'Pronamic\\PronamicPayAdminReports\\Plugin' => array(
@@ -1387,27 +1387,27 @@ return array(
 		'path'    => $baseDir . '/packages/pronamic/wp-mollie/src/Statuses.php'
 	),
 	'Pronamic\\WordPress\\Money\\Currencies' => array(
-		'version' => '2.5.0.0',
+		'version' => '2.6.0.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-money/src/Currencies.php'
 	),
 	'Pronamic\\WordPress\\Money\\Currency' => array(
-		'version' => '2.5.0.0',
+		'version' => '2.6.0.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-money/src/Currency.php'
 	),
 	'Pronamic\\WordPress\\Money\\CurrencyMismatchException' => array(
-		'version' => '2.5.0.0',
+		'version' => '2.6.0.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-money/src/CurrencyMismatchException.php'
 	),
 	'Pronamic\\WordPress\\Money\\Money' => array(
-		'version' => '2.5.0.0',
+		'version' => '2.6.0.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-money/src/Money.php'
 	),
 	'Pronamic\\WordPress\\Money\\Parser' => array(
-		'version' => '2.5.0.0',
+		'version' => '2.6.0.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-money/src/Parser.php'
 	),
 	'Pronamic\\WordPress\\Money\\TaxedMoney' => array(
-		'version' => '2.5.0.0',
+		'version' => '2.6.0.0',
 		'path'    => $baseDir . '/packages/pronamic/wp-money/src/TaxedMoney.php'
 	),
 	'Pronamic\\WordPress\\Number\\Calculator' => array(
@@ -1659,31 +1659,31 @@ return array(
 		'path'    => $baseDir . '/packages/wp-pay-extensions/charitable/src/SofortGateway.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\ContactForm7\\AmountTag' => array(
-		'version' => '4.2.3.0',
+		'version' => '4.3.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/contact-form-7/src/AmountTag.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\ContactForm7\\ContactForm7Dependency' => array(
-		'version' => '4.2.3.0',
+		'version' => '4.3.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/contact-form-7/src/ContactForm7Dependency.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\ContactForm7\\Extension' => array(
-		'version' => '4.2.3.0',
+		'version' => '4.3.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/contact-form-7/src/Extension.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\ContactForm7\\IssuerTag' => array(
-		'version' => '4.2.3.0',
+		'version' => '4.3.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/contact-form-7/src/IssuerTag.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\ContactForm7\\PaymentMethodTag' => array(
-		'version' => '4.2.3.0',
+		'version' => '4.3.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/contact-form-7/src/PaymentMethodTag.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\ContactForm7\\Pronamic' => array(
-		'version' => '4.2.3.0',
+		'version' => '4.3.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/contact-form-7/src/Pronamic.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\ContactForm7\\SubmissionHelper' => array(
-		'version' => '4.2.3.0',
+		'version' => '4.3.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/contact-form-7/src/SubmissionHelper.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\EasyDigitalDownloads\\CompanyNameController' => array(
@@ -2107,79 +2107,83 @@ return array(
 		'path'    => $baseDir . '/packages/wp-pay-extensions/give/src/GiveHelper.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\Admin' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/Admin.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\AdminPaymentFormPostType' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/AdminPaymentFormPostType.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\Entry' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/Entry.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\Extension' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/Extension.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\FeedsDB' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/FeedsDB.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\Fields' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/Fields.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\GravityForms' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/GravityForms.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\GravityFormsDependency' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/GravityFormsDependency.php'
 	),
+	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\IconChoicesTrait' => array(
+		'version' => '4.15.0.0',
+		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/IconChoicesTrait.php'
+	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\IssuersField' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/IssuersField.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\LeadProperties' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/LeadProperties.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\Links' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/Links.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\PayFeed' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/PayFeed.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\PaymentAddOn' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/PaymentAddOn.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\PaymentData' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/PaymentData.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\PaymentFormPostType' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/PaymentFormPostType.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\PaymentMethodsField' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/PaymentMethodsField.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\PaymentStatuses' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/PaymentStatuses.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\Processor' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/Processor.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\GravityForms\\Util' => array(
-		'version' => '4.14.0.0',
+		'version' => '4.15.0.0',
 		'path'    => $baseDir . '/packages/wp-pay-extensions/gravityforms/src/Util.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Extensions\\MemberPress\\Admin\\AdminSubscriptions' => array(
@@ -2827,83 +2831,83 @@ return array(
 		'path'    => $baseDir . '/packages/wp-pay/core/src/Gateways/GatewaysDataStoreCPT.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\AddressTransformer' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/AddressTransformer.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\Admin' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/Admin.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\CLI' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/CLI.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\CardField' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/CardField.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\Config' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/Config.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\CustomerDataStore' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/CustomerDataStore.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\CustomerQuery' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/CustomerQuery.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\Gateway' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/Gateway.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\Install' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/Install.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\Integration' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/Integration.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\LineTransformer' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/LineTransformer.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\LineTypeTransformer' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/LineTypeTransformer.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\LinesTransformer' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/LinesTransformer.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\LocaleTransformer' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/LocaleTransformer.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\MethodTransformer' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/MethodTransformer.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\ProfileDataStore' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/ProfileDataStore.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\RefundTransformer' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/RefundTransformer.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\ScriptsController' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/ScriptsController.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\StatusTransformer' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/StatusTransformer.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Mollie\\WebhookController' => array(
-		'version' => '4.22.0.0',
+		'version' => '4.22.1.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/mollie/src/WebhookController.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\MultiSafepay\\Client' => array(
@@ -3415,7 +3419,7 @@ return array(
 		'path'    => $baseDir . '/packages/pronamic/pronamic-wp-updater/src/Plugin.php'
 	),
 	'Pronamic\\WpPayLogos\\ImageService' => array(
-		'version' => '2.3.4.0',
+		'version' => '2.3.5.0',
 		'path'    => $vendorDir . '/pronamic/wp-pay-logos/php/ImageService.php'
 	),
 	'Shutdown_Handler' => array(

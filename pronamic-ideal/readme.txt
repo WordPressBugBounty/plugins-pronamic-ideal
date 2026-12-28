@@ -3,9 +3,9 @@ Contributors: pronamic, remcotolsma
 Tags: pronamic, pay, ideal, payment, gateway
 Donate link: https://www.pronamic.eu/donate/?for=wp-plugin-pronamic-pay&source=wp-plugin-readme-txt
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 11.8.2
+Stable tag: 11.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -96,6 +96,59 @@ Automatic updates should work like a charm; as always though, ensure you backup 
 == Changelog ==
 
 <!-- Start changelog -->
+
+### [11.10.0] - 2026-12-28
+
+#### Changed
+
+- **Gravity Forms:** the icon display modes of the payment method and issuer fields now use the Gravity Forms choice markup and a stylesheet. Custom CSS for `.gfield_radio li` may need to be adjusted. Please check your forms after updating.
+- Gravity Forms: the first payment method is now selected by default in the icon display modes, unless the field has a placeholder.
+
+#### Fixed
+
+- Gravity Forms: payments are now started for submissions through `admin-ajax.php` and `admin-post.php`. ([pronamic/wp-pronamic-pay-gravityforms#80](https://github.com/pronamic/wp-pronamic-pay-gravityforms/issues/80))
+- Gravity Forms: fixed the layout, keyboard accessibility and selected state of the icon display modes of the payment method and issuer fields. ([pronamic/wp-pronamic-pay-gravityforms#77](https://github.com/pronamic/wp-pronamic-pay-gravityforms/issues/77))
+- Mollie: a failure to link a Mollie customer to a WordPress user no longer aborts the start or status update of a payment. The failure is now added as a payment note. ([pronamic/wp-pronamic-pay-mollie#117](https://github.com/pronamic/wp-pronamic-pay-mollie/issues/117))
+- Gravity Forms and Mollie: fixed translations being loaded too early. ([pronamic/wp-pronamic-pay-gravityforms#76](https://github.com/pronamic/wp-pronamic-pay-gravityforms/issues/76))
+
+#### Composer
+
+- Changed `wp-pay-extensions/gravityforms` from `v4.14.0` to `v4.15.0`.
+	Release notes: https://github.com/pronamic/wp-pronamic-pay-gravityforms/releases/tag/v4.15.0
+- Changed `wp-pay-gateways/mollie` from `v4.22.0` to `v4.22.1`.
+	Release notes: https://github.com/pronamic/wp-pronamic-pay-mollie/releases/tag/v4.22.1
+
+Full Changelog: [`v11.9.0...v11.10.0`][11.10.0]
+
+[11.10.0]: https://github.com/pronamic/wp-pronamic-pay/compare/v11.9.0...v11.10.0
+
+### [11.9.0] - 2026-12-28
+
+#### Changed
+
+- **Contact Form 7:** choices without an amount in a `pronamic_pay_amount` field, such as "No donation", now need a pipe: `"No donation|0"`. Without it the visitor sees a validation error. Please check your forms before updating.
+
+#### Fixed
+
+- Pronamic Forms, including the donation form: amounts entered with a decimal comma or thousands separators, such as `25,00` and `1.250,00`, no longer result in an error when submitting a form.
+- Contact Form 7: text after an amount no longer changes the amount. On sites with a decimal point, `25,00 €` was charged as 2500 instead of 25.
+- Contact Form 7: invalid amounts now show a validation error in all field types. Previously the form was sent without a payment, or with a total that was too low.
+- Contact Form 7: the amount of checkboxes hidden by the "Conditional Fields for Contact Form 7" plugin is now ignored.
+
+#### Composer
+
+- Changed `wp-pay-extensions/contact-form-7` from `v4.2.3` to `v4.3.0`.
+	Release notes: https://github.com/pronamic/wp-pronamic-pay-contact-form-7/releases/tag/v4.3.0
+- Changed `pronamic/wp-money` from `2.5.0` to `2.6.0`.
+	Release notes: https://github.com/pronamic/wp-money/releases/tag/v2.6.0
+- Changed `pronamic/wp-pay-logos` from `v2.3.4` to `v2.3.5`.
+	Release notes: https://github.com/pronamic/wp-pay-logos/releases/tag/v2.3.5
+- Changed `pronamic/wp-pronamic-forms` from `v2.1.2` to `v2.1.4`.
+	Release notes: https://github.com/pronamic/pronamic-forms/releases/tag/v2.1.4
+
+Full Changelog: [`v11.8.2...v11.9.0`][11.9.0]
+
+[11.9.0]: https://github.com/pronamic/wp-pronamic-pay/compare/v11.8.2...v11.9.0
 
 ### [11.8.2] - 2026-12-23
 
