@@ -6,6 +6,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased][unreleased]
 
+## [5.1.2] - 2026-12-29
+
+### Fixed
+
+- The return URL now contains the payment key, return requests without a valid key redirect to the home page ([#51](https://github.com/pronamic/wp-pronamic-pay-adyen/issues/51)).
+- The payment details response only updates the payment when the merchant reference matches ([#51](https://github.com/pronamic/wp-pronamic-pay-adyen/issues/51)).
+
+Full set of changes: [`5.1.1...5.1.2`][5.1.2]
+
+## [5.1.1] - 2026-12-21
+
+### Fixed
+
+- A successful payment attempt after a failed, cancelled or expired attempt is no longer ignored ([#49](https://github.com/pronamic/wp-pronamic-pay-adyen/pull/49)).
+- A successful payment attempt is no longer ignored while another attempt of the same payment is still open ([#50](https://github.com/pronamic/wp-pronamic-pay-adyen/pull/50)).
+- A late response of another payment attempt no longer overwrites the status of a successful payment ([#50](https://github.com/pronamic/wp-pronamic-pay-adyen/pull/50)).
+
+Full set of changes: [`5.1.0...5.1.1`][5.1.1]
+
 ## [5.1.0] - 2026-11-02
 
 ### Composer
@@ -466,7 +485,9 @@ Full set of changes: [`4.3.1...4.4.0`][4.4.0]
 ## 1.0.0 - 2019-03-28
 - First release.
 
-[unreleased]: https://github.com/pronamic/wp-pronamic-pay-adyen/compare/v5.1.0...HEAD
+[unreleased]: https://github.com/pronamic/wp-pronamic-pay-adyen/compare/v5.1.2...HEAD
+[5.1.2]: https://github.com/pronamic/wp-pronamic-pay-adyen/compare/v5.1.1...v5.1.2
+[5.1.1]: https://github.com/pronamic/wp-pronamic-pay-adyen/compare/v5.1.0...v5.1.1
 [5.1.0]: https://github.com/pronamic/wp-pronamic-pay-adyen/compare/v5.0.1...v5.1.0
 [5.0.1]: https://github.com/pronamic/wp-pronamic-pay-adyen/compare/v5.0.0...v5.0.1
 [4.3.1]: https://github.com/pronamic/wp-pronamic-pay-adyen/compare/4.3.0...4.3.1

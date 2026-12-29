@@ -2563,207 +2563,207 @@ return array(
 		'path'    => $baseDir . '/packages/wp-pay/core/src/GatewayPostType.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\AbstractPaymentRequest' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/AbstractPaymentRequest.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\AbstractPaymentResponse' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/AbstractPaymentResponse.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\AdditionalData' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/AdditionalData.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\Address' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/Address.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\AddressTransformer' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/AddressTransformer.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\Amount' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/Amount.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\AmountTransformer' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/AmountTransformer.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\ApplicationInfo' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/ApplicationInfo.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\BrowserInformation' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/BrowserInformation.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\Channel' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/Channel.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\Client' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/Client.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\Config' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/Config.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\DetailsInformation' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/DetailsInformation.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\Endpoint' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/Endpoint.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\Error' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/Error.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\ErrorType' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/ErrorType.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\EventCode' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/EventCode.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\Gateway' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/Gateway.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\Gender' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/Gender.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\GenderTransformer' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/GenderTransformer.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\Integration' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/Integration.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\LineItem' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/LineItem.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\LineItems' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/LineItems.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\Name' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/Name.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\NotificationHmac' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/NotificationHmac.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\NotificationRequest' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/NotificationRequest.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\NotificationRequestItem' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/NotificationRequestItem.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\NotificationsController' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/NotificationsController.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\ObjectAccess' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/ObjectAccess.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\PaymentDetailsRequest' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/PaymentDetailsRequest.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\PaymentDetailsResponse' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/PaymentDetailsResponse.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\PaymentMethod' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/PaymentMethod.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\PaymentMethodDetails' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/PaymentMethodDetails.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\PaymentMethodIssuer' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/PaymentMethodIssuer.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\PaymentMethodType' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/PaymentMethodType.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\PaymentMethodsRequest' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/PaymentMethodsRequest.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\PaymentMethodsResponse' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/PaymentMethodsResponse.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\PaymentRequest' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/PaymentRequest.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\PaymentRequestHelper' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/PaymentRequestHelper.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\PaymentResponse' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/PaymentResponse.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\PaymentResponseAction' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/PaymentResponseAction.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\PaymentResponseHelper' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/PaymentResponseHelper.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\PaymentSessionRequest' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/PaymentSessionRequest.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\PaymentSessionResponse' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/PaymentSessionResponse.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\Request' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/Request.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\ResponseObject' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/ResponseObject.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\ResultCode' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/ResultCode.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\ReturnController' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/ReturnController.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\ServiceException' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/ServiceException.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\SiteHealthController' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/SiteHealthController.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Adyen\\Util' => array(
-		'version' => '5.1.0.0',
+		'version' => '5.1.2.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/adyen/src/Util.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\Buckaroo\\CLI' => array(
@@ -2799,31 +2799,31 @@ return array(
 		'path'    => $baseDir . '/packages/wp-pay-gateways/buckaroo/src/Util.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\EMS\\ECommerce\\Client' => array(
-		'version' => '4.4.3.0',
+		'version' => '4.4.4.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/ems-e-commerce/src/Client.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\EMS\\ECommerce\\Config' => array(
-		'version' => '4.4.3.0',
+		'version' => '4.4.4.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/ems-e-commerce/src/Config.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\EMS\\ECommerce\\Gateway' => array(
-		'version' => '4.4.3.0',
+		'version' => '4.4.4.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/ems-e-commerce/src/Gateway.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\EMS\\ECommerce\\Integration' => array(
-		'version' => '4.4.3.0',
+		'version' => '4.4.4.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/ems-e-commerce/src/Integration.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\EMS\\ECommerce\\Listener' => array(
-		'version' => '4.4.3.0',
+		'version' => '4.4.4.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/ems-e-commerce/src/Listener.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\EMS\\ECommerce\\PaymentMethods' => array(
-		'version' => '4.4.3.0',
+		'version' => '4.4.4.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/ems-e-commerce/src/PaymentMethods.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\EMS\\ECommerce\\Statuses' => array(
-		'version' => '4.4.3.0',
+		'version' => '4.4.4.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/ems-e-commerce/src/Statuses.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\GatewaysDataStoreCPT' => array(
@@ -3011,163 +3011,163 @@ return array(
 		'path'    => $baseDir . '/packages/wp-pay-gateways/multisafepay/src/XML/TransactionParser.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\AccessTokenController' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/AccessTokenController.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\Address' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/Address.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\AddressTransformer' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/AddressTransformer.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\Client' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/Client.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\Config' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/Config.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\CustomerInformation' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/CustomerInformation.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\DataHelper' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/DataHelper.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\Error' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/Error.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\Gateway' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/Gateway.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\Gender' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/Gender.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\IdempotenceInterface' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/IdempotenceInterface.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\Integration' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/Integration.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\InvalidSignatureException' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/InvalidSignatureException.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\Message' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/Message.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\Money' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/Money.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\MoneyTransformer' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/MoneyTransformer.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\Notification' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/Notification.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\ObjectAccess' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/ObjectAccess.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\Order' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/Order.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\OrderAnnounceResponse' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/OrderAnnounceResponse.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\OrderItem' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/OrderItem.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\OrderItems' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/OrderItems.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\OrderResult' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/OrderResult.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\OrderResults' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/OrderResults.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\OrderStatus' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/OrderStatus.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\PaymentBrandForce' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/PaymentBrandForce.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\PaymentBrands' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/PaymentBrands.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\ProductCategories' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/ProductCategories.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\RefundRequest' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/RefundRequest.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\RefundResponse' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/RefundResponse.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\ResponseMessage' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/ResponseMessage.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\ReturnController' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/ReturnController.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\ReturnParameters' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/ReturnParameters.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\Security' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/Security.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\Signable' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/Signable.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\Transaction' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/Transaction.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\TransactionStatus' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/TransactionStatus.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\UnknownOrderIdsException' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/UnknownOrderIdsException.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\VatCategories' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/VatCategories.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\OmniKassa2\\WebhookController' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.3.0',
 		'path'    => $baseDir . '/packages/wp-pay-gateways/omnikassa-2/src/WebhookController.php'
 	),
 	'Pronamic\\WordPress\\Pay\\Gateways\\PayNL\\Client' => array(
